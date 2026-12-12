@@ -1,0 +1,773 @@
+{
+  "summary": {
+    "title": "Resumen clinimétrico",
+    "evaluatedScales": "Escalas evaluadas",
+    "resetAll": "Reiniciar escalas",
+    "resetScale": "Reiniciar escala",
+    "score": "Puntuación",
+    "severity": "Interpretación",
+    "maxScore": "Máx."
+  },
+  "severity": {
+    "clear": "Aclaramiento / Sin afectación",
+    "minimal": "Mínimo",
+    "mild": "Leve",
+    "moderate": "Moderado",
+    "moderateSevere": "Moderado a grave",
+    "severe": "Grave",
+    "verySevere": "Muy grave",
+    "veryLarge": "Impacto muy grande",
+    "extremelyLarge": "Impacto extremadamente grande",
+    "small": "Impacto pequeño",
+    "none": "Sin efecto",
+    "benign": "Benigno / Bajo riesgo",
+    "lowRisk": "Baja sospecha (<3)",
+    "suspiciousFollowUp": "Sospechoso (seguimiento / extirpación)",
+    "suspicious": "Sospechoso de malignidad",
+    "highSuspicion": "Alta sospecha de melanoma",
+    "negativeScreen": "Cribado negativo (benigno)",
+    "positiveScreen": "Cribado positivo (biopsia / extirpación)",
+    "highRegrowth": "Alta probabilidad de recrecimiento (98–100%)",
+    "transitional": "Equilibrio / Fase transicional",
+    "mildActivity": "Actividad leve en margen",
+    "acuteActivity": "Actividad aguda en avance (<1% repoblación)",
+    "hurley1": "Estadio I (leve / localizado)",
+    "hurley2": "Estadio II (moderado / trayectos)",
+    "hurley3": "Estadio III (grave / difuso)",
+    "noPain": "Sin dolor",
+    "mildPain": "Dolor leve",
+    "moderatePain": "Dolor moderado",
+    "severePain": "Dolor intenso",
+    "noPruritus": "Sin prurito",
+    "mildPruritus": "Prurito leve",
+    "moderatePruritus": "Prurito moderado",
+    "severePruritus": "Prurito intenso",
+    "wellControlledUas": "Bien controlada (1–6)",
+    "poorlyControlled": "Mal controlada (<12)",
+    "wellControlled": "Bien controlada (12–15)",
+    "completeControl": "Control completo (16)"
+  },
+  "pasi": {
+    "code": "PASI",
+    "name": "Psoriasis Area and Severity Index",
+    "description": "Evalúa extensión y gravedad clínica en cuatro regiones anatómicas ponderadas (0.0 – 72.0).",
+    "regions": {
+      "head": "Cabeza y cuello",
+      "upper": "Extremidades superiores",
+      "trunk": "Tronco",
+      "lower": "Extremidades inferiores"
+    },
+    "weight": "Ponderación {{value}}",
+    "erythema": "Eritema (E)",
+    "induration": "Induración / Grosor (I)",
+    "desquamation": "Descamación (D)",
+    "area": "Área afectada (A)",
+    "subtotal": "Subtotal regional",
+    "severityLevels": {
+      "0": "0 · Ausente",
+      "1": "1 · Leve",
+      "2": "2 · Moderado",
+      "3": "3 · Marcado",
+      "4": "4 · Muy marcado"
+    },
+    "areaLevels": {
+      "0": "0 · 0%",
+      "1": "1 · 1–9%",
+      "2": "2 · 10–29%",
+      "3": "3 · 30–49%",
+      "4": "4 · 50–69%",
+      "5": "5 · 70–89%",
+      "6": "6 · 90–100%"
+    },
+    "formula": "PASI = 0.1(Eh+Ih+Dh)Ah + 0.2(Eu+Iu+Du)Au + 0.3(Et+It+Dt)At + 0.4(El+Il+Dl)Al",
+    "thresholdNote": "Referencia clínica: PASI ≥ 10 indica psoriasis moderada a grave candidata a terapia sistémica o biológica."
+  },
+  "bsa": {
+    "code": "BSA",
+    "name": "Body Surface Area",
+    "description": "Porcentaje de superficie corporal total afectada mediante estimación regional y regla de la palma (1 palma del paciente ≈ 1% BSA).",
+    "totalLabel": "Superficie corporal afectada",
+    "palmsEquivalent": "Equivalente a {{palms}} palmas del paciente",
+    "regions": {
+      "headNeck": "Cabeza y cuello (máx. 9%)",
+      "anteriorTrunk": "Tronco anterior (máx. 18%)",
+      "posteriorTrunk": "Tronco posterior (máx. 18%)",
+      "upperLimbs": "Extremidades superiores (máx. 18%)",
+      "lowerLimbs": "Extremidades inferiores (máx. 36%)",
+      "genitalia": "Área genital / perineal (máx. 1%)"
+    },
+    "thresholds": "Umbrales: <3% Leve · 3–10% Moderada · >10% Grave"
+  },
+  "pga": {
+    "code": "PGA",
+    "name": "Physician Global Assessment",
+    "description": "Evaluación global estática del médico basada en eritema, elevación de placa y descamación en una escala ordinal de 0 a 4.",
+    "options": {
+      "0": {
+        "title": "0 — Aclaramiento total (Clear)",
+        "desc": "Sin signos de enfermedad activa; puede persistir hiperpigmentación o hipopigmentación residual."
+      },
+      "1": {
+        "title": "1 — Casi aclarado (Almost Clear)",
+        "desc": "Eritema rosado pálido tenue, elevación imperceptible o mínima y descamación focal escasa."
+      },
+      "2": {
+        "title": "2 — Leve (Mild)",
+        "desc": "Placas rojo claro con elevación ligera y descamación fina predominante."
+      },
+      "3": {
+        "title": "3 — Moderado (Moderate)",
+        "desc": "Placas rojas definidas con elevación moderada y descamación laminar evidente."
+      },
+      "4": {
+        "title": "4 — Grave (Severe)",
+        "desc": "Placas rojo intenso o violáceas, muy induradas y con descamación gruesa extensa."
+      }
+    },
+    "targetNote": "Objetivo terapéutico habitual: PGA 0/1 (aclaramiento total o casi total)."
+  },
+  "dlqi": {
+    "code": "DLQI",
+    "name": "Dermatology Life Quality Index",
+    "description": "Cuestionario validado de 10 ítems sobre el impacto de la enfermedad dermatológica en la última semana (0 – 30). Aplicable a Psoriasis, DA, HS, Urticaria, Acné y Vitíligo.",
+    "sharedBadge": "Válido en Psoriasis, DA, HS, Urticaria, Acné y Vitíligo",
+    "answers": {
+      "3": "Muchísimo",
+      "2": "Mucho",
+      "1": "Un poco",
+      "0": "Nada / No aplica"
+    },
+    "questions": {
+      "q1": "1. ¿Cuánto picor, dolor, escozor o molestia ha sentido en su piel durante la última semana?",
+      "q2": "2. ¿Cuánta vergüenza o timidez ha sentido debido a su piel durante la última semana?",
+      "q3": "3. ¿Cuánto ha interferido su piel al hacer compras o cuidar su hogar o jardín?",
+      "q4": "4. ¿Cuánto ha influido su piel en la ropa que ha elegido usar durante la última semana?",
+      "q5": "5. ¿Cuánto ha afectado su piel a sus actividades sociales o de tiempo libre?",
+      "q6": "6. ¿Cuánto le ha dificultado su piel practicar algún deporte durante la última semana?",
+      "q7": "7. ¿Su piel le ha impedido trabajar o estudiar (o le ha causado dificultades en ello)?",
+      "q8": "8. ¿Cuánto ha dificultado su piel la relación con su pareja, amigos íntimos o familiares?",
+      "q9": "9. ¿Cuántas dificultades sexuales le ha ocasionado su piel durante la última semana?",
+      "q10": "10. ¿Cuántos problemas le ha causado el tratamiento de su piel (manchar, consumir tiempo, etc.)?"
+    },
+    "domains": {
+      "symptoms": "Síntomas y sentimientos",
+      "daily": "Actividades diarias",
+      "leisure": "Ocio",
+      "work": "Trabajo y estudio",
+      "relationships": "Relaciones personales",
+      "treatment": "Tratamiento"
+    }
+  },
+  "napsi": {
+    "code": "NAPSI",
+    "name": "Nail Psoriasis Severity Index",
+    "description": "Evalúa matriz ungueal y lecho ungueal por cuadrantes en las 10 uñas de las manos (0 – 80) o uña diana (0 – 8).",
+    "modeTotal": "10 Uñas de las manos (0 – 80)",
+    "modeTarget": "Uña diana (0 – 8)",
+    "matrixTitle": "Matriz ungueal (1 punto por cuadrante afectado)",
+    "matrixFeatures": "Pitting · Leuconiquia · Puntos rojos en lúnula · Desmoronamiento de lámina",
+    "bedTitle": "Lecho ungueal (1 punto por cuadrante afectado)",
+    "bedFeatures": "Onicólisis · Hemorragias en astilla · Hiperqueratosis subungueal · Mancha de aceite",
+    "leftHand": "Mano izquierda",
+    "rightHand": "Mano derecha",
+    "targetNail": "Uña diana seleccionada",
+    "fingers": {
+      "L5": "Meñique izq.",
+      "L4": "Anular izq.",
+      "L3": "Medio izq.",
+      "L2": "Índice izq.",
+      "L1": "Pulgar izq.",
+      "R1": "Pulgar der.",
+      "R2": "Índice der.",
+      "R3": "Medio der.",
+      "R4": "Anular der.",
+      "R5": "Meñique der."
+    },
+    "matrixScore": "Puntuación matriz",
+    "bedScore": "Puntuación lecho",
+    "nailTotal": "Total uña",
+    "quadrantHint": "Pulsa cada cuadrante (Q1–Q4) para marcar afectación de Matriz (M) o Lecho (L).",
+    "clearAllNails": "Limpiar todas las uñas"
+  },
+  "abcd_stolz": {
+    "code": "ABCD",
+    "name": "Regla ABCD de Stolz (TDS)",
+    "description": "Cálculo ponderado (Total Dermoscopy Score) con mayor especificidad relativa para evaluación estructurada y docencia.",
+    "profile": "Mayor especificidad relativa · Evaluación estructurada y docencia",
+    "asymmetryTitle": "A — Asimetría (× 1.3)",
+    "asymmetryDesc": "Evalúa contorno, colores y estructuras en dos ejes perpendiculares.",
+    "asymmetry0": "0 · Simétrica en 2 ejes",
+    "asymmetry1": "1 · Asimétrica en 1 eje",
+    "asymmetry2": "2 · Asimétrica en 2 ejes",
+    "borderTitle": "B — Borde (× 0.1)",
+    "borderDesc": "Número de segmentos (0–8) con interrupción brusca del patrón pigmentado en la periferia.",
+    "colorsTitle": "C — Colores (× 0.5)",
+    "colorsDesc": "Selecciona los colores presentes en la lesión (máx. 6).",
+    "colors": {
+      "white": "Blanco",
+      "red": "Rojo",
+      "lightBrown": "Marrón claro",
+      "darkBrown": "Marrón oscuro",
+      "blueGray": "Azul-grisáceo",
+      "black": "Negro"
+    },
+    "structuresTitle": "D — Estructuras dermatoscópicas (× 0.5)",
+    "structuresDesc": "Selecciona las estructuras presentes (máx. 5).",
+    "structures": {
+      "network": "Retículo pigmentado",
+      "structureless": "Áreas sin estructura",
+      "streaks": "Proyecciones ramificadas",
+      "dots": "Puntos",
+      "globules": "Glóbulos"
+    },
+    "formula": "TDS = (A × 1.3) + (B × 0.1) + (C × 0.5) + (D × 0.5)",
+    "thresholds": "Interpretación: <4.75 Benigno · 4.75–5.45 Sospechoso · >5.45 Alta sospecha de melanoma"
+  },
+  "seven_point": {
+    "code": "7-Puntos",
+    "name": "Lista de 7 puntos de Argenziano",
+    "description": "Algoritmo ponderado de criterios mayores (2 pts) y menores (1 pt) con alta sensibilidad, especialmente vascular y regresión.",
+    "profile": "Alta sensibilidad (vascular / regresión) · Lesiones melanocíticas dudosas",
+    "majorTitle": "Criterios mayores (2 puntos cada uno)",
+    "minorTitle": "Criterios menores (1 punto cada uno)",
+    "criteria": {
+      "atypicalNetwork": "Retículo pigmentado atípico",
+      "blueWhiteVeil": "Velo azul-blanquecino",
+      "atypicalVascular": "Patrón vascular atípico",
+      "irregularStreaks": "Proyecciones (streaks) irregulares",
+      "irregularPigmentation": "Pigmentación irregular (manchas excéntricas)",
+      "irregularDotsGlobules": "Puntos y glóbulos irregulares",
+      "regressionStructures": "Estructuras de regresión (blancas o en pimienta)"
+    },
+    "thresholds": "Umbral diagnóstico: ≥ 3 puntos indica lesión sospechosa de melanoma."
+  },
+  "menzies": {
+    "code": "Menzies",
+    "name": "Método de Menzies",
+    "description": "Regla de exclusión negativa (2 criterios negativos deben estar ausentes) más al menos 1 rasgo positivo. Muy alta sensibilidad.",
+    "profile": "Muy alta sensibilidad · Descarte rápido de malignidad",
+    "negativeTitle": "Paso 1: Criterios negativos de benignidad (exclusión)",
+    "negativeDesc": "Si cualquiera de estos 2 rasgos está PRESENTE, se descarta sospecha por regla de Menzies.",
+    "symmetryOfPattern": "Simetría de patrón (todos los hallazgos simétricos en cualquier eje)",
+    "singleColor": "Presencia de un único color",
+    "positiveTitle": "Paso 2: Rasgos positivos (≥ 1 requerido si ambos negativos están ausentes)",
+    "excludedNote": "Excluido por criterio negativo: la lesión cumple criterio de benignidad en Paso 1.",
+    "positiveCountLabel": "Rasgos positivos",
+    "features": {
+      "blueWhiteVeil": "Velo azul-blanquecino",
+      "multipleBrownDots": "Múltiples puntos marrones",
+      "pseudopods": "Pseudópodos",
+      "radialStreaming": "Proyecciones radiales (radial streaming)",
+      "scarLikeDepigmentation": "Despigmentación pseudocicatricial",
+      "peripheralBlackDots": "Puntos o glóbulos negros periféricos",
+      "multipleColors": "Múltiples colores (5–6 colores)",
+      "multipleBlueGrayDots": "Múltiples puntos azul-grisáceos (en pimienta)",
+      "broadenedNetwork": "Retículo pigmentado ensanchado"
+    }
+  },
+  "three_point": {
+    "code": "3-Puntos",
+    "name": "Lista de 3 puntos de Soyer",
+    "description": "Cribado simplificado de 3 criterios básicos con alta sensibilidad para atención primaria y detección precoz.",
+    "profile": "Alta sensibilidad, baja especificidad · Cribado en atención primaria",
+    "criteria": {
+      "asymmetry": "1. Asimetría dermatoscópica (de color y/o estructura en uno o ambos ejes)",
+      "atypicalNetwork": "2. Retículo pigmentado atípico (líneas engrosadas e irregulares)",
+      "blueWhiteStructures": "3. Estructuras azul-blanquecinas (cualquier pigmentación azul o blanca)"
+    },
+    "thresholds": "Umbral de cribado: ≥ 2 criterios positivos recomienda derivación o extirpación."
+  },
+  "chaos_clues": {
+    "code": "Chaos & Clues",
+    "name": "Algoritmo Chaos & Clues (Rosendahl)",
+    "description": "Evaluación ágil en 1 etapa sin clasificación previa melanocítica: asimetría (Chaos) más al menos 1 pista visual de malignidad.",
+    "profile": "Detecta melanomas y carcinomas pigmentados · Práctica clínica ágil sin 2 etapas",
+    "chaosStepTitle": "Paso 1: Presencia de Chaos (Caos)",
+    "chaosToggle": "Chaos presente — Asimetría de estructura y/o color",
+    "chaosAbsentNote": "Sin Chaos (lesión simétrica): no sugiere malignidad salvo historia de cambio rápido o lesión nodular.",
+    "cluesStepTitle": "Paso 2: Pistas de malignidad (Clues — ≥ 1 si hay Chaos)",
+    "clues": {
+      "eccentricStructureless": "Área desestructurada excéntrica",
+      "thickLines": "Líneas gruesas (reticulares o ramificadas)",
+      "peripheralBlackDots": "Puntos o terrones (clods) negros periféricos",
+      "radialLines": "Líneas radiales o pseudópodos segmentarios",
+      "whiteLines": "Líneas blancas (poligonales o brillantes)",
+      "polymorphousVessels": "Vasos polimorfos",
+      "parallelOrGrayBlue": "Líneas paralelas en crestas (acral) o estructuras gris/azul",
+      "angulatedLines": "Líneas anguladas / polígonos"
+    },
+    "thresholds": "Criterio de biopsia/extirpación: Chaos presente + ≥ 1 Clue."
+  },
+  "salt": {
+    "code": "SALT",
+    "name": "Severity of Alopecia Tool",
+    "description": "Extensión macroscópica de pérdida pilosa en cuero cabelludo mediante suma ponderada en 4 zonas (0.0% – 100.0%).",
+    "totalLabel": "Pérdida pilosa global (SALT)",
+    "zones": {
+      "vertex": "Vértex (40%)",
+      "occipital": "Occipital (24%)",
+      "rightTemporal": "Parietal / Temporal derecho (18%)",
+      "leftTemporal": "Parietal / Temporal izquierdo (18%)"
+    },
+    "shortZones": {
+      "vertex": "Vértex",
+      "occipital": "Occipital",
+      "rightTemporal": "Parietal der.",
+      "leftTemporal": "Parietal izq."
+    },
+    "weightTag": "Peso {{percent}}%",
+    "contribution": "Aporte: {{value}}%",
+    "formula": "SALT = (Vértex × 0.40) + (Occipital × 0.24) + (Parietal der. × 0.18) + (Parietal izq. × 0.18)",
+    "thresholds": "Puntos de corte: ≤ 20% Leve (objetivo terapéutico) · 21–49% Moderada · ≥ 50% Severa.",
+    "utility": "Utilidad práctica: establece gravedad basal objetiva y mide la respuesta global en la historia clínica."
+  },
+  "aasc": {
+    "code": "AASc",
+    "name": "Alopecia Areata Scale",
+    "description": "Severidad clínica integral: parte del grado SALT basal y sube 1 nivel (máximo Severa) si existe ≥ 1 modificador agravante.",
+    "baseFromSalt": "Grado basal según SALT",
+    "editSalt": "Ajustar SALT",
+    "finalGradeLabel": "Severidad AASc final",
+    "upgradedBadge": "Escalado +1 nivel por modificadores",
+    "noUpgradeNote": "Sin ascenso respecto al grado SALT basal",
+    "applyBaseOnly": "Confirmar sin modificadores",
+    "baseApplied": "Evaluado",
+    "modifiersTitle": "Modificadores clínicos agravantes (≥ 1 sube 1 nivel)",
+    "modifiers": {
+      "eyebrowsEyelashes": "Afectación de cejas y/o pestañas",
+      "positivePullTest": "Pull test positivo (actividad folicular activa)",
+      "noResponse6Months": "Sin respuesta clínica tras 6 meses de tratamiento",
+      "psychosocialImpact": "Alto impacto psicosocial / deterioro en calidad de vida"
+    },
+    "systemicNote": "Justificación terapéutica: permite indicar o justificar tratamiento sistémico (p. ej. inhibidores de JAK) en pacientes con SALT < 50% pero alto impacto clínico.",
+    "levels": {
+      "0": "Leve",
+      "1": "Moderada",
+      "2": "Severa"
+    }
+  },
+  "aa_predictive": {
+    "code": "Predictive",
+    "name": "Predictive Score (Tricoscopia)",
+    "description": "Evalúa actividad vs. repoblación folicular en el margen de la placa de alopecia areata (-3 a +2 puntos).",
+    "scoreLabel": "Puntuación tricoscópica",
+    "negativeTitle": "Marcadores de actividad / daño (-1 punto cada uno)",
+    "positiveTitle": "Marcadores de repoblación (+1 punto cada uno)",
+    "markers": {
+      "blackDots": "Puntos negros (black dots)",
+      "brokenHairs": "Pelos rotos",
+      "exclamationMarkHairs": "Pelos en signo de exclamación",
+      "uprightRegrowingHairs": "Pelos vellosos verticales en recrecimiento",
+      "pigtailHairs": "Pelos en cola de cerdo (pigtail hairs)"
+    },
+    "thresholds": "Puntos de corte: +1 a +2 Alta probabilidad de recrecimiento (98–100%) · -2 a -3 Actividad aguda en avance (<1% repoblación).",
+    "utility": "Utilidad práctica: monitorea en 1 minuto si el tratamiento frena el brote antes de que sea visible a simple vista."
+  },
+  "easi": {
+    "code": "EASI",
+    "name": "Eczema Area and Severity Index",
+    "description": "Evalúa extensión y gravedad de los 4 signos clave del eccema en cuatro regiones anatómicas ponderadas por grupo etario (0.0 – 72.0).",
+    "ageGroupLabel": "Grupo etario (ponderación anatómica)",
+    "ageAdult": "≥ 8 años (Cabeza 10% · E. Sup 20% · Tronco 30% · E. Inf 40%)",
+    "ageChild": "< 8 años (Cabeza 20% · E. Sup 20% · Tronco 30% · E. Inf 30%)",
+    "regions": {
+      "head": "Cabeza y cuello",
+      "upper": "Extremidades superiores",
+      "trunk": "Tronco",
+      "lower": "Extremidades inferiores"
+    },
+    "weight": "Ponderación {{value}}",
+    "subtotal": "Subtotal regional",
+    "signs": {
+      "erythema": "Eritema (E)",
+      "induration": "Edema / Induración / Pápulas (I)",
+      "excoriation": "Excoriación (Ex)",
+      "lichenification": "Liquenificación (L)"
+    },
+    "severityLevels": {
+      "0": "0 · Ausente",
+      "1": "1 · Leve",
+      "2": "2 · Moderado",
+      "3": "3 · Grave"
+    },
+    "area": "Área afectada (A)",
+    "areaLevels": {
+      "0": "0 · 0%",
+      "1": "1 · 1–9%",
+      "2": "2 · 10–29%",
+      "3": "3 · 30–49%",
+      "4": "4 · 50–69%",
+      "5": "5 · 70–89%",
+      "6": "6 · 90–100%"
+    },
+    "formula": "EASI = Σ [Ponderación × (E + I + Ex + L) × Área]",
+    "thresholds": "Puntos de corte (Leshem): 0 Aclarado · 0.1–1.0 Casi aclarado · 1.1–7.0 Leve · 7.1–21.0 Moderado · 21.1–50.0 Grave · >50 Muy grave."
+  },
+  "scorad": {
+    "code": "SCORAD",
+    "name": "SCORing Atopic Dermatitis",
+    "description": "Índice compuesto que integra extensión corporal (A), intensidad lesional (B) y síntomas subjetivos del paciente (C) en un rango de 0.0 a 103.0.",
+    "objectiveLabel": "SCORAD objetivo (A/5 + 7B/2)",
+    "partATitle": "A — Extensión corporal (Regla de los 9)",
+    "partASubtitle": "Porcentaje de superficie afectada (máx. 100%)",
+    "extentRegions": {
+      "headNeck": "Cabeza y cuello (máx. 9%)",
+      "anteriorTrunk": "Tronco anterior (máx. 18%)",
+      "posteriorTrunk": "Tronco posterior (máx. 18%)",
+      "rightUpperLimb": "Extremidad sup. derecha (máx. 9%)",
+      "leftUpperLimb": "Extremidad sup. izquierda (máx. 9%)",
+      "rightLowerLimb": "Extremidad inf. derecha (máx. 18%)",
+      "leftLowerLimb": "Extremidad inf. izquierda (máx. 18%)",
+      "genitalia": "Área genital (máx. 1%)"
+    },
+    "partBTitle": "B — Intensidad de 6 signos clínicos (0–3 c/u)",
+    "partBSubtitle": "Evaluar en una placa representativa (xerosis en piel no lesionada)",
+    "signs": {
+      "erythema": "Eritema",
+      "edema": "Edema / Formación de pápulas",
+      "oozing": "Exudación / Costras",
+      "excoriation": "Excoriación",
+      "lichenification": "Liquenificación",
+      "dryness": "Sequedad cutánea (xerosis)"
+    },
+    "intensityLevels": {
+      "0": "0 · Ausente",
+      "1": "1 · Leve",
+      "2": "2 · Moderado",
+      "3": "3 · Grave"
+    },
+    "partCTitle": "C — Síntomas subjetivos (EVA últimos 3 días/noches)",
+    "pruritus": "Prurito diurno/nocturno (0 – 10)",
+    "sleepLoss": "Pérdida de sueño (0 – 10)",
+    "formula": "SCORAD = A/5 + 7B/2 + C",
+    "thresholds": "Puntos de corte: < 25 Leve · 25–50 Moderada · > 50 Grave."
+  },
+  "ihs4": {
+    "code": "IHS4",
+    "name": "International HS Severity Score System",
+    "description": "Sistema dinámico validado que pondera el recuento de lesiones inflamatorias activas en hidrosadenitis supurativa.",
+    "nodules": "Nódulos inflamatorios",
+    "nodulesWeight": "× 1 punto cada uno",
+    "nodulesDesc": "Lesiones subcutáneas palpables, eritematosas y dolorosas (>1 cm) sin fluctuación ni supuración.",
+    "abscesses": "Abscesos",
+    "abscessesWeight": "× 2 puntos cada uno",
+    "abscessesDesc": "Lesiones dolorosas fluctuantes, eritematosas, con contenido purulento acumulado.",
+    "drainingTunnels": "Fístulas / Túneles drenantes",
+    "drainingTunnelsWeight": "× 4 puntos cada uno",
+    "drainingTunnelsDesc": "Trayectos sinuosos comunicados con la superficie cutánea con drenaje seropurulento o hemático.",
+    "subtotal": "Aporte: {{value}} pts",
+    "formula": "IHS4 = (Nódulos × 1) + (Abscesos × 2) + (Fístulas drenantes × 4)",
+    "thresholds": "Puntos de corte: ≤ 3 Leve · 4–10 Moderada · ≥ 11 Grave. Respuesta clínica IHS4-55: reducción ≥ 55% respecto al basal."
+  },
+  "hurley": {
+    "code": "Hurley",
+    "name": "Estadificación clínica de Hurley",
+    "description": "Clasificación estructural clásica de hidrosadenitis supurativa en 3 estadios según abscesos, fístulas y cicatrización.",
+    "stageLabel": "Estadio",
+    "stages": {
+      "1": {
+        "short": "I",
+        "title": "Estadio I — Leve / Localizado",
+        "desc": "Formación de abscesos únicos o múltiples sin fístulas (trayectos sinuosos) ni cicatrización."
+      },
+      "2": {
+        "short": "II",
+        "title": "Estadio II — Moderado / Recurrente",
+        "desc": "Abscesos recurrentes únicos o múltiples, ampliamente separados, con formación de trayectos sinuosos y cicatrización."
+      },
+      "3": {
+        "short": "III",
+        "title": "Estadio III — Grave / Difuso",
+        "desc": "Afectación difusa o casi difusa, o múltiples trayectos interconectados y abscesos en toda el área anatómica."
+      }
+    },
+    "note": "Nota clínica: útil para estadificación basal y planificación quirúrgica; para medir cambios dinámicos al tratamiento se recomienda asociar IHS4."
+  },
+  "hs_iga": {
+    "code": "HS-IGA",
+    "name": "HS-IGA / HS-PGA (Evaluación Global)",
+    "description": "Evaluación global estática del investigador/médico en 6 puntos (0 – 5) según recuento de abscesos, fístulas drenantes y nódulos.",
+    "options": {
+      "0": {
+        "title": "0 — Aclaramiento total (Clear)",
+        "desc": "0 abscesos, 0 fístulas drenantes, 0 nódulos inflamatorios y 0 nódulos no inflamatorios."
+      },
+      "1": {
+        "title": "1 — Mínimo (Minimal)",
+        "desc": "0 abscesos, 0 fístulas drenantes, 0 nódulos inflamatorios; presencia únicamente de nódulos no inflamatorios."
+      },
+      "2": {
+        "title": "2 — Leve (Mild)",
+        "desc": "0 abscesos y 0 fístulas con 1–4 nódulos inflamatorios; o 1 absceso o fístula drenante sin nódulos inflamatorios."
+      },
+      "3": {
+        "title": "3 — Moderado (Moderate)",
+        "desc": "0 abscesos/fístulas con ≥ 5 nódulos; o 1 absceso/fístula con ≥ 1 nódulo; o 2–5 abscesos/fístulas con < 10 nódulos inflamatorios."
+      },
+      "4": {
+        "title": "4 — Grave (Severe)",
+        "desc": "2–5 abscesos o fístulas drenantes acompañados de ≥ 10 nódulos inflamatorios."
+      },
+      "5": {
+        "title": "5 — Muy grave (Very Severe)",
+        "desc": "> 5 abscesos o fístulas drenantes activos."
+      }
+    },
+    "targetNote": "Objetivo clínico habitual: alcanzar HS-IGA/PGA 0–1 o reducción ≥ 2 grados respecto a la visita basal."
+  },
+  "eva_pain": {
+    "code": "EVA Dolor",
+    "name": "Escala Visual Analógica de Dolor (EVA / NRS)",
+    "description": "Intensidad máxima o global del dolor cutáneo relacionado con la hidrosadenitis supurativa en los últimos 7 días (0 – 10).",
+    "scoreLabel": "Intensidad del dolor",
+    "sliderLabel": "Nivel de dolor referido por el paciente (0 – 10)",
+    "anchors": {
+      "0": "0 · Sin dolor",
+      "5": "5 · Dolor moderado",
+      "10": "10 · Peor dolor imaginable"
+    },
+    "thresholds": "Interpretación: 0 Sin dolor · 1–3 Leve · 4–6 Moderado · 7–10 Intenso. Reducción ≥ 30% (y ≥ 1 punto) se considera mejoría clínicamente relevante."
+  },
+  "poem": {
+    "code": "POEM",
+    "name": "Patient-Oriented Eczema Measure",
+    "description": "Cuestionario validado (iniciativa HOME) de 7 ítems que mide la frecuencia de síntomas percibidos por el paciente durante los últimos 7 días (0 – 28).",
+    "timeframe": "En los últimos 7 días, ¿cuántos días ha tenido...?",
+    "answers": {
+      "0": "Ningún día",
+      "1": "1–2 días",
+      "2": "3–4 días",
+      "3": "5–6 días",
+      "4": "Todos los días"
+    },
+    "questions": {
+      "itch": "1. Picor en la piel debido al eccema",
+      "sleep": "2. Alteración del sueño nocturno debido al eccema",
+      "bleeding": "3. Sangrado cutáneo debido al eccema",
+      "weeping": "4. Exudación o supuración de líquido claro en la piel",
+      "cracking": "5. Grietas o fisuras en la piel debido al eccema",
+      "flaking": "6. Descamación o piel que se pela",
+      "dryness": "7. Sequedad o aspereza en la piel"
+    },
+    "thresholds": "Puntos de corte (Charman et al.): 0–2 Aclaramiento · 3–7 Leve · 8–16 Moderado · 17–24 Grave · 25–28 Muy grave. Cambio ≥ 4 pts = diferencia clínicamente relevante (MCID)."
+  },
+  "eva_pruritus": {
+    "code": "EVA Prurito",
+    "name": "Escala Visual Analógica / NRS de Prurito Máximo",
+    "description": "Intensidad máxima del picor (Peak Pruritus NRS / EVA) percibida por el paciente en las últimas 24 horas (0.0 – 10.0).",
+    "scoreLabel": "Intensidad del prurito",
+    "sliderLabel": "Nivel de picor referido por el paciente (0 – 10)",
+    "anchors": {
+      "0": "0 · Sin picor",
+      "5": "5 · Picor moderado",
+      "10": "10 · Peor picor imaginable"
+    },
+    "thresholds": "Interpretación: 0 Sin prurito · 0.5–3.9 Leve · 4.0–6.9 Moderado · ≥ 7.0 Intenso. Objetivo clínico habitual: respuesta PP-NRS4 (reducción ≥ 4 puntos respecto al basal)."
+  },
+  "uas7": {
+    "code": "UAS7",
+    "name": "Urticaria Activity Score (7 días)",
+    "description": "Suma diaria durante 7 días consecutivos de la puntuación de habones (0–3) y prurito (0–3), con un rango semanal de 0 a 42.",
+    "whealsLabel": "Habones (24 h)",
+    "itchLabel": "Prurito (24 h)",
+    "dayTotal": "Día: {{value}}/6",
+    "whealsSubtotal": "Habones semana: {{value}}/21",
+    "itchSubtotal": "Prurito semana: {{value}}/21",
+    "copyDay1": "Igualar 7 días al Día 1",
+    "days": {
+      "d1": "Día 1",
+      "d2": "Día 2",
+      "d3": "Día 3",
+      "d4": "Día 4",
+      "d5": "Día 5",
+      "d6": "Día 6",
+      "d7": "Día 7"
+    },
+    "whealsOptions": {
+      "0": "0 · Ninguno",
+      "1": "1 · < 20 habones",
+      "2": "2 · 20–50 habones",
+      "3": "3 · > 50 / confluentes"
+    },
+    "itchOptions": {
+      "0": "0 · Ausente",
+      "1": "1 · Leve (no molesto)",
+      "2": "2 · Moderado (no interfiere)",
+      "3": "3 · Intenso (interfiere sueño/día)"
+    },
+    "thresholds": "Puntos de corte (EAACI/GA²LEN): 0 Libre de síntomas · 1–6 Bien controlada · 7–15 Leve · 16–27 Moderada · 28–42 Grave. Cambio ≥ 11 pts = diferencia mínima relevante."
+  },
+  "uct": {
+    "code": "UCT",
+    "name": "Urticaria Control Test",
+    "description": "Cuestionario retrospectivo de 4 ítems que evalúa el grado de control de la urticaria crónica en las últimas 4 semanas (0 – 16; mayor puntuación = mejor control).",
+    "timeframe": "En las últimas 4 semanas:",
+    "questions": {
+      "q1": {
+        "prompt": "1. ¿En qué medida ha padecido los síntomas físicos de la urticaria (prurito, habones y/o angioedema)?",
+        "options": {
+          "0": "Muchísimo",
+          "1": "Mucho",
+          "2": "Algo",
+          "3": "Un poco",
+          "4": "Nada"
+        }
+      },
+      "q2": {
+        "prompt": "2. ¿En qué medida ha afectado la urticaria a su calidad de vida?",
+        "options": {
+          "0": "Muchísimo",
+          "1": "Mucho",
+          "2": "Algo",
+          "3": "Un poco",
+          "4": "Nada"
+        }
+      },
+      "q3": {
+        "prompt": "3. ¿Con qué frecuencia el tratamiento de su urticaria NO ha sido suficiente para controlar los síntomas?",
+        "options": {
+          "0": "Muy a menudo",
+          "1": "A menudo",
+          "2": "A veces",
+          "3": "Rara vez",
+          "4": "Nunca"
+        }
+      },
+      "q4": {
+        "prompt": "4. En conjunto, ¿hasta qué punto considera que ha tenido controlada su urticaria?",
+        "options": {
+          "0": "Nada controlada",
+          "1": "Poco controlada",
+          "2": "Algo controlada",
+          "3": "Bien controlada",
+          "4": "Completamente"
+        }
+      }
+    },
+    "thresholds": "Puntos de corte (Weller et al.): < 12 Mal controlada (valorar escalada terapéutica) · 12–15 Bien controlada · 16 Control completo. MCID: aumento ≥ 3 puntos."
+  },
+  "gags": {
+    "code": "GAGS",
+    "name": "Global Acne Grading System",
+    "description": "Evalúa la lesión más grave en 6 regiones anatómicas ponderadas por factor regional (Doshi et al., 0 – 44).",
+    "factor": "Factor ×{{value}}",
+    "subtotal": "Subtotal",
+    "regions": {
+      "forehead": "Frente",
+      "rightCheek": "Mejilla derecha",
+      "leftCheek": "Mejilla izquierda",
+      "nose": "Nariz",
+      "chin": "Mentón",
+      "chestUpperBack": "Tórax y espalda alta"
+    },
+    "grades": {
+      "0": { "short": "0", "label": "Sin lesiones" },
+      "1": { "short": "1", "label": "Comedones (≥1)" },
+      "2": { "short": "2", "label": "Pápulas (≥1)" },
+      "3": { "short": "3", "label": "Pústulas (≥1)" },
+      "4": { "short": "4", "label": "Nódulos / Quistes (≥1)" }
+    },
+    "thresholds": "Gravedad GAGS (Doshi et al.): 0 Sin lesiones · 1–18 Leve · 19–30 Moderado · 31–38 Grave · 39–44 Muy grave."
+  },
+  "acne_iga": {
+    "code": "IGA Acné",
+    "name": "Investigator's Global Assessment (Acné)",
+    "description": "Evaluación global estática del investigador recomendada por la FDA para acné vulgar (0 – 4).",
+    "options": {
+      "0": {
+        "title": "0 — Aclaramiento total (Clear)",
+        "desc": "Piel libre de lesiones inflamatorias y no inflamatorias."
+      },
+      "1": {
+        "title": "1 — Casi aclarado (Almost clear)",
+        "desc": "Comedones escasos y aislados, sin más de alguna pápula aislada."
+      },
+      "2": {
+        "title": "2 — Leve (Mild)",
+        "desc": "Mayor afectación que grado 1; algunos comedones y pocas pápulas o pústulas, sin nódulos."
+      },
+      "3": {
+        "title": "3 — Moderado (Moderate)",
+        "desc": "Numerosas lesiones no inflamatorias, varias pápulas/pústulas y como máximo un pequeño nódulo aislado."
+      },
+      "4": {
+        "title": "4 — Grave (Severe)",
+        "desc": "Extenso compromiso con abundantes lesiones inflamatorias y varios nódulos o quistes."
+      }
+    },
+    "targetNote": "Objetivo terapéutico habitual: IGA 0/1 con reducción ≥ 2 grados respecto al basal."
+  },
+  "vasi": {
+    "code": "VASI",
+    "name": "Vitiligo Area Scoring Index",
+    "description": "Estima la extensión en unidades palma (1% SC) multiplicada por el porcentaje de despigmentación por región (Hamzavi et al., 0.00 – 100.00).",
+    "totalLabel": "T-VASI total",
+    "facialLabel": "F-VASI (Cabeza/Cuello)",
+    "handUnits": "Unidades palma",
+    "handUnitsShort": "ud.",
+    "maxHands": "Máx. {{max}} ud.",
+    "depigmentation": "Despigmentación",
+    "subtotal": "Subtotal regional",
+    "regions": {
+      "headNeck": "Cabeza y cuello (F-VASI)",
+      "hands": "Manos",
+      "upperExtremities": "Extremidades sup. (sin manos)",
+      "trunk": "Tronco",
+      "lowerExtremities": "Extremidades inf. (sin pies)",
+      "feet": "Pies"
+    },
+    "depigmentationLabels": {
+      "0": "0% (Sin despigmentación)",
+      "10": "10% (Solo motas despigmentadas)",
+      "25": "25% (Predomina piel pigmentada)",
+      "50": "50% (Mitad despigmentada)",
+      "75": "75% (Predomina despigmentación)",
+      "90": "90% (Solo motas de pigmento)",
+      "100": "100% (Despigmentación completa)"
+    },
+    "formula": "Fórmula: VASI = Σ [Unidades palma × (% Despigmentación / 100)] · 1 unidad palma ≈ 1% superficie corporal.",
+    "thresholds": "Respuesta clínica habitual: VASI50 / VASI75 (reducción ≥ 50% o ≥ 75% en T-VASI / F-VASI)."
+  },
+  "ves": {
+    "code": "VES",
+    "name": "Vitiligo Extent Score",
+    "description": "Cuantifica el porcentaje total de superficie corporal afectada evaluando 19 áreas anatómicas mediante categorías visuales de extensión (van Geel et al.).",
+    "totalLabel": "Extensión VES",
+    "groups": {
+      "headGenital": "Cabeza, cuello y zona genital",
+      "trunk": "Tronco anterior y posterior",
+      "upperLimbs": "Extremidades superiores",
+      "lowerLimbs": "Extremidades inferiores"
+    },
+    "areas": {
+      "face": "Cara",
+      "neck": "Cuello",
+      "chest": "Tórax anterior",
+      "abdomen": "Abdomen",
+      "upperBack": "Espalda superior",
+      "lowerBack": "Espalda inferior / Glúteos",
+      "genital": "Área genital",
+      "rightUpperArm": "Brazo derecho",
+      "leftUpperArm": "Brazo izquierdo",
+      "rightForearm": "Antebrazo derecho",
+      "leftForearm": "Antebrazo izquierdo",
+      "rightHand": "Mano derecha",
+      "leftHand": "Mano izquierda",
+      "rightThigh": "Muslo derecho",
+      "leftThigh": "Muslo izquierdo",
+      "rightLowerLeg": "Pierna derecha",
+      "leftLowerLeg": "Pierna izquierda",
+      "rightFoot": "Pie derecho",
+      "leftFoot": "Pie izquierdo"
+    },
+    "grades": {
+      "0": "0%",
+      "1": "1–5%",
+      "2": "6–25%",
+      "3": "26–50%",
+      "4": "51–75%",
+      "5": ">75%"
+    },
+    "thresholds": "Orientación de extensión: < 5% Leve / focal · 5–24.9% Moderado · ≥ 25% Extenso / generalizado."
+  }
+}

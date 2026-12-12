@@ -1,0 +1,773 @@
+{
+  "summary": {
+    "title": "Clinimetric summary",
+    "evaluatedScales": "Evaluated scales",
+    "resetAll": "Reset all scales",
+    "resetScale": "Reset scale",
+    "score": "Score",
+    "severity": "Interpretation",
+    "maxScore": "Max."
+  },
+  "severity": {
+    "clear": "Clear / No involvement",
+    "minimal": "Minimal",
+    "mild": "Mild",
+    "moderate": "Moderate",
+    "moderateSevere": "Moderate to severe",
+    "severe": "Severe",
+    "verySevere": "Very severe",
+    "veryLarge": "Very large effect",
+    "extremelyLarge": "Extremely large effect",
+    "small": "Small effect",
+    "none": "No effect",
+    "benign": "Benign / Low risk",
+    "lowRisk": "Low suspicion (<3)",
+    "suspiciousFollowUp": "Suspicious (follow-up / excision)",
+    "suspicious": "Suspicious for malignancy",
+    "highSuspicion": "High suspicion for melanoma",
+    "negativeScreen": "Negative screen (benign)",
+    "positiveScreen": "Positive screen (biopsy / excision)",
+    "highRegrowth": "High regrowth probability (98–100%)",
+    "transitional": "Equivocal / Transitional state",
+    "mildActivity": "Mild marginal activity",
+    "acuteActivity": "Acute advancing activity (<1% regrowth)",
+    "hurley1": "Stage I (mild / localized)",
+    "hurley2": "Stage II (moderate / sinus tracts)",
+    "hurley3": "Stage III (severe / diffuse)",
+    "noPain": "No pain",
+    "mildPain": "Mild pain",
+    "moderatePain": "Moderate pain",
+    "severePain": "Severe pain",
+    "noPruritus": "No itch",
+    "mildPruritus": "Mild itch",
+    "moderatePruritus": "Moderate itch",
+    "severePruritus": "Severe itch",
+    "wellControlledUas": "Well controlled (1–6)",
+    "poorlyControlled": "Poorly controlled (<12)",
+    "wellControlled": "Well controlled (12–15)",
+    "completeControl": "Complete control (16)"
+  },
+  "pasi": {
+    "code": "PASI",
+    "name": "Psoriasis Area and Severity Index",
+    "description": "Assesses clinical severity and extent across four weighted anatomical regions (0.0 – 72.0).",
+    "regions": {
+      "head": "Head & neck",
+      "upper": "Upper extremities",
+      "trunk": "Trunk",
+      "lower": "Lower extremities"
+    },
+    "weight": "Weight {{value}}",
+    "erythema": "Erythema (E)",
+    "induration": "Induration / Thickness (I)",
+    "desquamation": "Desquamation (D)",
+    "area": "Affected area (A)",
+    "subtotal": "Regional subtotal",
+    "severityLevels": {
+      "0": "0 · None",
+      "1": "1 · Mild",
+      "2": "2 · Moderate",
+      "3": "3 · Marked",
+      "4": "4 · Very severe"
+    },
+    "areaLevels": {
+      "0": "0 · 0%",
+      "1": "1 · 1–9%",
+      "2": "2 · 10–29%",
+      "3": "3 · 30–49%",
+      "4": "4 · 50–69%",
+      "5": "5 · 70–89%",
+      "6": "6 · 90–100%"
+    },
+    "formula": "PASI = 0.1(Eh+Ih+Dh)Ah + 0.2(Eu+Iu+Du)Au + 0.3(Et+It+Dt)At + 0.4(El+Il+Dl)Al",
+    "thresholdNote": "Clinical benchmark: PASI ≥ 10 indicates moderate-to-severe psoriasis eligible for systemic or biologic therapy."
+  },
+  "bsa": {
+    "code": "BSA",
+    "name": "Body Surface Area",
+    "description": "Percentage of total body surface area affected using anatomical distribution and the palmar rule (1 patient palm ≈ 1% BSA).",
+    "totalLabel": "Affected body surface area",
+    "palmsEquivalent": "Equivalent to {{palms}} patient palms",
+    "regions": {
+      "headNeck": "Head & neck (max. 9%)",
+      "anteriorTrunk": "Anterior trunk (max. 18%)",
+      "posteriorTrunk": "Posterior trunk (max. 18%)",
+      "upperLimbs": "Upper extremities (max. 18%)",
+      "lowerLimbs": "Lower extremities (max. 36%)",
+      "genitalia": "Genital / perineal area (max. 1%)"
+    },
+    "thresholds": "Thresholds: <3% Mild · 3–10% Moderate · >10% Severe"
+  },
+  "pga": {
+    "code": "PGA",
+    "name": "Physician Global Assessment",
+    "description": "Static 5-point physician global assessment grading erythema, plaque elevation, and scaling from 0 to 4.",
+    "options": {
+      "0": {
+        "title": "0 — Clear",
+        "desc": "No signs of active disease; residual post-inflammatory hyper- or hypopigmentation may remain."
+      },
+      "1": {
+        "title": "1 — Almost Clear",
+        "desc": "Faint light-pink erythema, minimal or barely perceptible elevation, and sparse focal scaling."
+      },
+      "2": {
+        "title": "2 — Mild",
+        "desc": "Light-red plaques with slight elevation and predominantly fine scale."
+      },
+      "3": {
+        "title": "3 — Moderate",
+        "desc": "Well-defined red plaques with moderate elevation and clearly visible lamellar scaling."
+      },
+      "4": {
+        "title": "4 — Severe",
+        "desc": "Deep red or violaceous plaques, markedly indurated with thick, extensive scaling."
+      }
+    },
+    "targetNote": "Standard treatment target: PGA 0/1 (clear or almost clear)."
+  },
+  "dlqi": {
+    "code": "DLQI",
+    "name": "Dermatology Life Quality Index",
+    "description": "Validated 10-item questionnaire evaluating skin-related quality-of-life impact over the past week (0 – 30). Shared across Psoriasis, AD, HS, Urticaria, Acne, and Vitiligo.",
+    "sharedBadge": "Validated for Psoriasis, AD, HS, Urticaria, Acne & Vitiligo",
+    "answers": {
+      "3": "Very much",
+      "2": "A lot",
+      "1": "A little",
+      "0": "Not at all / N/A"
+    },
+    "questions": {
+      "q1": "1. Over the last week, how itchy, sore, painful or stinging has your skin been?",
+      "q2": "2. Over the last week, how embarrassed or self-conscious have you been because of your skin?",
+      "q3": "3. Over the last week, how much has your skin interfered with shopping or looking after your home or garden?",
+      "q4": "4. Over the last week, how much has your skin influenced the clothes you wear?",
+      "q5": "5. Over the last week, how much has your skin affected any social or leisure activities?",
+      "q6": "6. Over the last week, how much has your skin made it difficult for you to do any sport?",
+      "q7": "7. Over the last week, has your skin prevented you from working or studying, or been a problem at work/study?",
+      "q8": "8. Over the last week, how much has your skin created problems with your partner or any close friends or relatives?",
+      "q9": "9. Over the last week, how much has your skin caused any sexual difficulties?",
+      "q10": "10. Over the last week, how much of a problem has the treatment for your skin been (messy, time consuming, etc.)?"
+    },
+    "domains": {
+      "symptoms": "Symptoms & feelings",
+      "daily": "Daily activities",
+      "leisure": "Leisure",
+      "work": "Work & school",
+      "relationships": "Personal relationships",
+      "treatment": "Treatment"
+    }
+  },
+  "napsi": {
+    "code": "NAPSI",
+    "name": "Nail Psoriasis Severity Index",
+    "description": "Scores nail matrix and nail bed involvement across 4 quadrants in all 10 fingernails (0 – 80) or target nail (0 – 8).",
+    "modeTotal": "All 10 fingernails (0 – 80)",
+    "modeTarget": "Target nail (0 – 8)",
+    "matrixTitle": "Nail matrix (1 point per affected quadrant)",
+    "matrixFeatures": "Pitting · Leukonychia · Red spots in lunula · Nail plate crumbling",
+    "bedTitle": "Nail bed (1 point per affected quadrant)",
+    "bedFeatures": "Onycholysis · Splinter hemorrhages · Subungual hyperkeratosis · Oil drop discoloration",
+    "leftHand": "Left hand",
+    "rightHand": "Right hand",
+    "targetNail": "Selected target nail",
+    "fingers": {
+      "L5": "L Little",
+      "L4": "L Ring",
+      "L3": "L Middle",
+      "L2": "L Index",
+      "L1": "L Thumb",
+      "R1": "R Thumb",
+      "R2": "R Index",
+      "R3": "R Middle",
+      "R4": "R Ring",
+      "R5": "R Little"
+    },
+    "matrixScore": "Matrix score",
+    "bedScore": "Bed score",
+    "nailTotal": "Nail total",
+    "quadrantHint": "Click each quadrant (Q1–Q4) to toggle Nail Matrix (M) or Nail Bed (L) involvement.",
+    "clearAllNails": "Clear all nails"
+  },
+  "abcd_stolz": {
+    "code": "ABCD",
+    "name": "Stolz ABCD Rule (TDS)",
+    "description": "Weighted Total Dermoscopy Score with higher relative specificity for structured assessment and teaching.",
+    "profile": "Higher relative specificity · Structured evaluation & teaching",
+    "asymmetryTitle": "A — Asymmetry (× 1.3)",
+    "asymmetryDesc": "Assesses contour, colors, and structures across two perpendicular axes.",
+    "asymmetry0": "0 · Symmetric in 2 axes",
+    "asymmetry1": "1 · Asymmetric in 1 axis",
+    "asymmetry2": "2 · Asymmetric in 2 axes",
+    "borderTitle": "B — Border (× 0.1)",
+    "borderDesc": "Number of perimeter segments (0–8) with abrupt cutoff of pigment pattern.",
+    "colorsTitle": "C — Colors (× 0.5)",
+    "colorsDesc": "Select colors present within the lesion (max. 6).",
+    "colors": {
+      "white": "White",
+      "red": "Red",
+      "lightBrown": "Light brown",
+      "darkBrown": "Dark brown",
+      "blueGray": "Blue-gray",
+      "black": "Black"
+    },
+    "structuresTitle": "D — Dermoscopic structures (× 0.5)",
+    "structuresDesc": "Select structures present (max. 5).",
+    "structures": {
+      "network": "Pigment network",
+      "structureless": "Structureless areas",
+      "streaks": "Branched streaks",
+      "dots": "Dots",
+      "globules": "Globules"
+    },
+    "formula": "TDS = (A × 1.3) + (B × 0.1) + (C × 0.5) + (D × 0.5)",
+    "thresholds": "Interpretation: <4.75 Benign · 4.75–5.45 Suspicious · >5.45 High suspicion for melanoma"
+  },
+  "seven_point": {
+    "code": "7-Point",
+    "name": "Argenziano 7-Point Checklist",
+    "description": "Weighted major (2 pts) and minor (1 pt) criteria checklist offering high sensitivity, especially for vascular and regression features.",
+    "profile": "High sensitivity (vascular / regression) · Equivocal melanocytic lesions",
+    "majorTitle": "Major criteria (2 points each)",
+    "minorTitle": "Minor criteria (1 point each)",
+    "criteria": {
+      "atypicalNetwork": "Atypical pigment network",
+      "blueWhiteVeil": "Blue-whitish veil",
+      "atypicalVascular": "Atypical vascular pattern",
+      "irregularStreaks": "Irregular streaks",
+      "irregularPigmentation": "Irregular pigmentation (blotches)",
+      "irregularDotsGlobules": "Irregular dots / globules",
+      "regressionStructures": "Regression structures"
+    },
+    "thresholds": "Diagnostic threshold: ≥ 3 points indicates lesion suspicious for melanoma."
+  },
+  "menzies": {
+    "code": "Menzies",
+    "name": "Menzies Method",
+    "description": "Negative exclusion criteria (both benign features must be absent) plus at least 1 positive feature. Very high sensitivity.",
+    "profile": "Very high sensitivity · Rapid malignancy rule-out",
+    "negativeTitle": "Step 1: Negative features (exclusion)",
+    "negativeDesc": "If either feature is PRESENT, melanoma is ruled out under Menzies criteria.",
+    "symmetryOfPattern": "Symmetry of pattern (all features symmetric across any axis)",
+    "singleColor": "Presence of a single color",
+    "positiveTitle": "Step 2: Positive features (≥ 1 required when both negative features are absent)",
+    "excludedNote": "Excluded by negative criterion: lesion satisfies benign rule in Step 1.",
+    "positiveCountLabel": "Positive features",
+    "features": {
+      "blueWhiteVeil": "Blue-white veil",
+      "multipleBrownDots": "Multiple brown dots",
+      "pseudopods": "Pseudopods",
+      "radialStreaming": "Radial streaming",
+      "scarLikeDepigmentation": "Scar-like depigmentation",
+      "peripheralBlackDots": "Peripheral black dots / globules",
+      "multipleColors": "Multiple (5–6) colors",
+      "multipleBlueGrayDots": "Multiple blue/gray dots",
+      "broadenedNetwork": "Broadened pigment network"
+    }
+  },
+  "three_point": {
+    "code": "3-Point",
+    "name": "Soyer 3-Point Checklist",
+    "description": "Simplified 3-criterion screening tool with high sensitivity designed for primary care triage.",
+    "profile": "High sensitivity, lower specificity · Primary care screening",
+    "criteria": {
+      "asymmetry": "1. Dermoscopic asymmetry (of color and/or structure in one or two axes)",
+      "atypicalNetwork": "2. Atypical pigment network (thickened, irregular grid)",
+      "blueWhiteStructures": "3. Blue-white structures (any blue or white pigmentation)"
+    },
+    "thresholds": "Screening threshold: ≥ 2 criteria positive warrants referral or excision."
+  },
+  "chaos_clues": {
+    "code": "Chaos & Clues",
+    "name": "Chaos & Clues Algorithm (Rosendahl)",
+    "description": "Streamlined 1-step algorithm without prior melanocytic classification: asymmetry (Chaos) plus ≥ 1 malignancy clue.",
+    "profile": "Detects melanoma & pigmented carcinomas · Agile 1-step clinical workflow",
+    "chaosStepTitle": "Step 1: Presence of Chaos",
+    "chaosToggle": "Chaos present — Asymmetry of structure and/or color",
+    "chaosAbsentNote": "No Chaos (symmetric lesion): benign pattern unless history of rapid change or nodular presentation.",
+    "cluesStepTitle": "Step 2: Clues to malignancy (≥ 1 required when Chaos is present)",
+    "clues": {
+      "eccentricStructureless": "Eccentric structureless area",
+      "thickLines": "Thick lines (reticular or branched)",
+      "peripheralBlackDots": "Peripheral black dots or clods",
+      "radialLines": "Radial lines or segmental pseudopods",
+      "whiteLines": "White lines",
+      "polymorphousVessels": "Polymorphous vessels",
+      "parallelOrGrayBlue": "Parallel lines on ridges (acral) or gray/blue structures",
+      "angulatedLines": "Angulated lines / polygons"
+    },
+    "thresholds": "Biopsy / excision rule: Chaos present + ≥ 1 Clue."
+  },
+  "salt": {
+    "code": "SALT",
+    "name": "Severity of Alopecia Tool",
+    "description": "Macroscopic scalp hair loss extent calculated as a weighted sum across 4 anatomical zones (0.0% – 100.0%).",
+    "totalLabel": "Overall hair loss (SALT)",
+    "zones": {
+      "vertex": "Vertex (40%)",
+      "occipital": "Occipital (24%)",
+      "rightTemporal": "Right parietal / temporal (18%)",
+      "leftTemporal": "Left parietal / temporal (18%)"
+    },
+    "shortZones": {
+      "vertex": "Vertex",
+      "occipital": "Occipital",
+      "rightTemporal": "Right side",
+      "leftTemporal": "Left side"
+    },
+    "weightTag": "Weight {{percent}}%",
+    "contribution": "Contribution: {{value}}%",
+    "formula": "SALT = (Vertex × 0.40) + (Occipital × 0.24) + (Right × 0.18) + (Left × 0.18)",
+    "thresholds": "Cutoffs: ≤ 20% Mild (treatment success target) · 21–49% Moderate · ≥ 50% Severe.",
+    "utility": "Clinical utility: establishes objective baseline severity and quantifies global response across visits."
+  },
+  "aasc": {
+    "code": "AASc",
+    "name": "Alopecia Areata Scale",
+    "description": "Comprehensive clinical severity: starts from the base SALT grade and steps up 1 level (max Severe) if ≥ 1 aggravating modifier is present.",
+    "baseFromSalt": "Base grade from SALT",
+    "editSalt": "Edit SALT",
+    "finalGradeLabel": "Final AASc severity",
+    "upgradedBadge": "Upgraded +1 level by clinical modifiers",
+    "noUpgradeNote": "No upgrade from base SALT grade",
+    "applyBaseOnly": "Confirm without modifiers",
+    "baseApplied": "Evaluated",
+    "modifiersTitle": "Aggravating clinical modifiers (≥ 1 upgrades 1 level)",
+    "modifiers": {
+      "eyebrowsEyelashes": "Eyebrow and/or eyelash involvement",
+      "positivePullTest": "Positive pull test (active shedding)",
+      "noResponse6Months": "Lack of response after 6 months of treatment",
+      "psychosocialImpact": "High psychosocial impact / quality-of-life burden"
+    },
+    "systemicNote": "Clinical utility: supports systemic therapy eligibility (e.g., JAK inhibitors) in patients with SALT < 50% and high clinical burden.",
+    "levels": {
+      "0": "Mild",
+      "1": "Moderate",
+      "2": "Severe"
+    }
+  },
+  "aa_predictive": {
+    "code": "Predictive",
+    "name": "Predictive Score (Trichoscopy)",
+    "description": "Evaluates follicular activity vs. regrowth at the alopecia areata plaque margin (-3 to +2 points).",
+    "scoreLabel": "Trichoscopic score",
+    "negativeTitle": "Activity / damage markers (-1 point each)",
+    "positiveTitle": "Regrowth markers (+1 point each)",
+    "markers": {
+      "blackDots": "Black dots",
+      "brokenHairs": "Broken hairs",
+      "exclamationMarkHairs": "Exclamation mark hairs",
+      "uprightRegrowingHairs": "Upright regrowing vellus hairs",
+      "pigtailHairs": "Pigtail hairs"
+    },
+    "thresholds": "Cutoffs: +1 to +2 High regrowth probability (98–100%) · -2 to -3 Acute advancing activity (<1% regrowth).",
+    "utility": "Clinical utility: monitors within 1 minute whether treatment halts flare progression before macroscopic changes appear."
+  },
+  "easi": {
+    "code": "EASI",
+    "name": "Eczema Area and Severity Index",
+    "description": "Evaluates extent and severity of the 4 key eczema signs across four age-weighted anatomical regions (0.0 – 72.0).",
+    "ageGroupLabel": "Age group (regional weighting)",
+    "ageAdult": "≥ 8 years (Head 10% · Upper 20% · Trunk 30% · Lower 40%)",
+    "ageChild": "< 8 years (Head 20% · Upper 20% · Trunk 30% · Lower 30%)",
+    "regions": {
+      "head": "Head & neck",
+      "upper": "Upper extremities",
+      "trunk": "Trunk",
+      "lower": "Lower extremities"
+    },
+    "weight": "Weight {{value}}",
+    "subtotal": "Regional subtotal",
+    "signs": {
+      "erythema": "Erythema (E)",
+      "induration": "Edema / Induration / Papulation (I)",
+      "excoriation": "Excoriation (Ex)",
+      "lichenification": "Lichenification (L)"
+    },
+    "severityLevels": {
+      "0": "0 · None",
+      "1": "1 · Mild",
+      "2": "2 · Moderate",
+      "3": "3 · Severe"
+    },
+    "area": "Affected area (A)",
+    "areaLevels": {
+      "0": "0 · 0%",
+      "1": "1 · 1–9%",
+      "2": "2 · 10–29%",
+      "3": "3 · 30–49%",
+      "4": "4 · 50–69%",
+      "5": "5 · 70–89%",
+      "6": "6 · 90–100%"
+    },
+    "formula": "EASI = Σ [Weight × (E + I + Ex + L) × Area]",
+    "thresholds": "Cutoffs (Leshem): 0 Clear · 0.1–1.0 Almost clear · 1.1–7.0 Mild · 7.1–21.0 Moderate · 21.1–50.0 Severe · >50 Very severe."
+  },
+  "scorad": {
+    "code": "SCORAD",
+    "name": "SCORing Atopic Dermatitis",
+    "description": "Composite index combining body surface extent (A), lesional intensity (B), and patient subjective symptoms (C) from 0.0 to 103.0.",
+    "objectiveLabel": "Objective SCORAD (A/5 + 7B/2)",
+    "partATitle": "A — Extent (Rule of Nines)",
+    "partASubtitle": "Percentage of affected body surface (max. 100%)",
+    "extentRegions": {
+      "headNeck": "Head & neck (max. 9%)",
+      "anteriorTrunk": "Anterior trunk (max. 18%)",
+      "posteriorTrunk": "Posterior trunk (max. 18%)",
+      "rightUpperLimb": "Right upper limb (max. 9%)",
+      "leftUpperLimb": "Left upper limb (max. 9%)",
+      "rightLowerLimb": "Right lower limb (max. 18%)",
+      "leftLowerLimb": "Left lower limb (max. 18%)",
+      "genitalia": "Genital area (max. 1%)"
+    },
+    "partBTitle": "B — Intensity of 6 clinical signs (0–3 each)",
+    "partBSubtitle": "Grade on a representative lesion (xerosis assessed on uninvolved skin)",
+    "signs": {
+      "erythema": "Erythema",
+      "edema": "Edema / Papulation",
+      "oozing": "Oozing / Crusting",
+      "excoriation": "Excoriation",
+      "lichenification": "Lichenification",
+      "dryness": "Dryness (xerosis)"
+    },
+    "intensityLevels": {
+      "0": "0 · Absent",
+      "1": "1 · Mild",
+      "2": "2 · Moderate",
+      "3": "3 · Severe"
+    },
+    "partCTitle": "C — Subjective symptoms (VAS past 3 days/nights)",
+    "pruritus": "Pruritus / Itch (0 – 10)",
+    "sleepLoss": "Sleep loss (0 – 10)",
+    "formula": "SCORAD = A/5 + 7B/2 + C",
+    "thresholds": "Cutoffs: < 25 Mild · 25–50 Moderate · > 50 Severe."
+  },
+  "ihs4": {
+    "code": "IHS4",
+    "name": "International HS Severity Score System",
+    "description": "Validated dynamic scoring system weighting active inflammatory lesion counts in hidradenitis suppurativa.",
+    "nodules": "Inflammatory nodules",
+    "nodulesWeight": "× 1 point each",
+    "nodulesDesc": "Palpable, erythematous, tender subcutaneous lesions (>1 cm) without fluctuation or suppuration.",
+    "abscesses": "Abscesses",
+    "abscessesWeight": "× 2 points each",
+    "abscessesDesc": "Tender, erythematous, fluctuant lesions containing purulent fluid.",
+    "drainingTunnels": "Draining tunnels / fistulas",
+    "drainingTunnelsWeight": "× 4 points each",
+    "drainingTunnelsDesc": "Sinus tracts communicating with the skin surface with seropurulent or bloody discharge.",
+    "subtotal": "Contribution: {{value}} pts",
+    "formula": "IHS4 = (Nodules × 1) + (Abscesses × 2) + (Draining tunnels × 4)",
+    "thresholds": "Cutoffs: ≤ 3 Mild · 4–10 Moderate · ≥ 11 Severe. IHS4-55 responder endpoint: ≥ 55% reduction from baseline."
+  },
+  "hurley": {
+    "code": "Hurley",
+    "name": "Hurley Clinical Staging",
+    "description": "Classic 3-stage structural classification of hidradenitis suppurativa based on abscesses, sinus tracts, and scarring.",
+    "stageLabel": "Stage",
+    "stages": {
+      "1": {
+        "short": "I",
+        "title": "Stage I — Mild / Localized",
+        "desc": "Single or multiple abscess formation without sinus tracts or cicatrization."
+      },
+      "2": {
+        "short": "II",
+        "title": "Stage II — Moderate / Recurrent",
+        "desc": "Recurrent single or multiple widely separated abscesses with sinus tract formation and scarring."
+      },
+      "3": {
+        "short": "III",
+        "title": "Stage III — Severe / Diffuse",
+        "desc": "Diffuse or near-diffuse involvement, or multiple interconnected tracts and abscesses across the entire region."
+      }
+    },
+    "note": "Clinical note: valuable for structural staging and surgical planning; pair with IHS4 to monitor dynamic treatment response."
+  },
+  "hs_iga": {
+    "code": "HS-IGA",
+    "name": "HS-IGA / HS-PGA (Global Assessment)",
+    "description": "Static 6-point investigator/physician global assessment (0 – 5) based on abscess, draining fistula, and nodule counts.",
+    "options": {
+      "0": {
+        "title": "0 — Clear",
+        "desc": "0 abscesses, 0 draining fistulas, 0 inflammatory nodules, and 0 non-inflammatory nodules."
+      },
+      "1": {
+        "title": "1 — Minimal",
+        "desc": "0 abscesses, 0 draining fistulas, 0 inflammatory nodules; non-inflammatory nodules only."
+      },
+      "2": {
+        "title": "2 — Mild",
+        "desc": "0 abscesses/draining fistulas with 1–4 inflammatory nodules; or 1 abscess or draining fistula with 0 inflammatory nodules."
+      },
+      "3": {
+        "title": "3 — Moderate",
+        "desc": "0 abscesses/fistulas with ≥ 5 nodules; or 1 abscess/fistula with ≥ 1 nodule; or 2–5 abscesses/fistulas with < 10 inflammatory nodules."
+      },
+      "4": {
+        "title": "4 — Severe",
+        "desc": "2–5 abscesses or draining fistulas accompanied by ≥ 10 inflammatory nodules."
+      },
+      "5": {
+        "title": "5 — Very Severe",
+        "desc": "> 5 active abscesses or draining fistulas."
+      }
+    },
+    "targetNote": "Standard treatment goal: HS-IGA/PGA 0–1 or ≥ 2-grade reduction from baseline."
+  },
+  "eva_pain": {
+    "code": "Pain VAS",
+    "name": "Visual Analog Scale for Pain (VAS / NRS)",
+    "description": "Worst or overall HS-related skin pain intensity over the past 7 days (0 – 10).",
+    "scoreLabel": "Pain intensity",
+    "sliderLabel": "Patient-reported pain score (0 – 10)",
+    "anchors": {
+      "0": "0 · No pain",
+      "5": "5 · Moderate pain",
+      "10": "10 · Worst imaginable pain"
+    },
+    "thresholds": "Interpretation: 0 No pain · 1–3 Mild · 4–6 Moderate · 7–10 Severe. ≥ 30% reduction (and ≥ 1-point drop) defines meaningful clinical pain response."
+  },
+  "poem": {
+    "code": "POEM",
+    "name": "Patient-Oriented Eczema Measure",
+    "description": "Validated HOME-core 7-item patient-reported outcome measuring eczema symptom frequency over the past 7 days (0 – 28).",
+    "timeframe": "Over the last week, on how many days has your skin been...?",
+    "answers": {
+      "0": "No days",
+      "1": "1–2 days",
+      "2": "3–4 days",
+      "3": "5–6 days",
+      "4": "Every day"
+    },
+    "questions": {
+      "itch": "1. Itchy because of the eczema",
+      "sleep": "2. Sleep disturbed because of the eczema",
+      "bleeding": "3. Bleeding because of the eczema",
+      "weeping": "4. Weeping or oozing clear fluid",
+      "cracking": "5. Cracking because of the eczema",
+      "flaking": "6. Flaking off",
+      "dryness": "7. Dry or rough"
+    },
+    "thresholds": "Severity bands (Charman et al.): 0–2 Clear · 3–7 Mild · 8–16 Moderate · 17–24 Severe · 25–28 Very severe. ≥ 4-point change represents MCID."
+  },
+  "eva_pruritus": {
+    "code": "Itch VAS",
+    "name": "Peak Pruritus Visual Analog / NRS Scale",
+    "description": "Worst skin itch intensity (Peak Pruritus NRS / VAS) reported by the patient over the past 24 hours (0.0 – 10.0).",
+    "scoreLabel": "Itch intensity",
+    "sliderLabel": "Patient-reported itch intensity (0 – 10)",
+    "anchors": {
+      "0": "0 · No itch",
+      "5": "5 · Moderate itch",
+      "10": "10 · Worst imaginable itch"
+    },
+    "thresholds": "Interpretation: 0 No itch · 0.5–3.9 Mild · 4.0–6.9 Moderate · ≥ 7.0 Severe. Key clinical endpoint: PP-NRS4 (≥ 4-point reduction from baseline)."
+  },
+  "uas7": {
+    "code": "UAS7",
+    "name": "Urticaria Activity Score (7-Day)",
+    "description": "Sum of daily wheals (0–3) and pruritus (0–3) scores over 7 consecutive days, yielding a weekly total from 0 to 42.",
+    "whealsLabel": "Wheals / Hives (24h)",
+    "itchLabel": "Pruritus / Itch (24h)",
+    "dayTotal": "Day: {{value}}/6",
+    "whealsSubtotal": "Weekly wheals: {{value}}/21",
+    "itchSubtotal": "Weekly itch: {{value}}/21",
+    "copyDay1": "Apply Day 1 across all 7 days",
+    "days": {
+      "d1": "Day 1",
+      "d2": "Day 2",
+      "d3": "Day 3",
+      "d4": "Day 4",
+      "d5": "Day 5",
+      "d6": "Day 6",
+      "d7": "Day 7"
+    },
+    "whealsOptions": {
+      "0": "0 · None",
+      "1": "1 · < 20 wheals",
+      "2": "2 · 20–50 wheals",
+      "3": "3 · > 50 / confluent"
+    },
+    "itchOptions": {
+      "0": "0 · None",
+      "1": "1 · Mild (not troublesome)",
+      "2": "2 · Moderate (no interference)",
+      "3": "3 · Intense (disturbs sleep/day)"
+    },
+    "thresholds": "Bands (EAACI/GA²LEN): 0 Symptom-free · 1–6 Well controlled · 7–15 Mild · 16–27 Moderate · 28–42 Severe. ≥ 11-point reduction = MCID."
+  },
+  "uct": {
+    "code": "UCT",
+    "name": "Urticaria Control Test",
+    "description": "4-item retrospective instrument measuring chronic urticaria control over the past 4 weeks (0 – 16; higher score indicates better control).",
+    "timeframe": "Over the past 4 weeks:",
+    "questions": {
+      "q1": {
+        "prompt": "1. How much have you suffered from the physical symptoms of urticaria (itch, hives, and/or swelling)?",
+        "options": {
+          "0": "Very much",
+          "1": "Much",
+          "2": "Somewhat",
+          "3": "A little",
+          "4": "Not at all"
+        }
+      },
+      "q2": {
+        "prompt": "2. How much was your quality of life affected by the urticaria?",
+        "options": {
+          "0": "Very much",
+          "1": "Much",
+          "2": "Somewhat",
+          "3": "A little",
+          "4": "Not at all"
+        }
+      },
+      "q3": {
+        "prompt": "3. How often was the treatment for your urticaria NOT enough to control your urticaria symptoms?",
+        "options": {
+          "0": "Very often",
+          "1": "Often",
+          "2": "Sometimes",
+          "3": "Seldom",
+          "4": "Not at all"
+        }
+      },
+      "q4": {
+        "prompt": "4. Overall, how well have you had your urticaria under control?",
+        "options": {
+          "0": "Not at all",
+          "1": "A little",
+          "2": "Somewhat",
+          "3": "Well",
+          "4": "Very well"
+        }
+      }
+    },
+    "thresholds": "Cutoffs (Weller et al.): < 12 Poorly controlled (consider treatment step-up) · 12–15 Well controlled · 16 Complete control. MCID: ≥ 3-point increase."
+  },
+  "gags": {
+    "code": "GAGS",
+    "name": "Global Acne Grading System",
+    "description": "Scores the most severe lesion across 6 weighted anatomical regions (Doshi et al., 0 – 44).",
+    "factor": "Factor ×{{value}}",
+    "subtotal": "Subtotal",
+    "regions": {
+      "forehead": "Forehead",
+      "rightCheek": "Right cheek",
+      "leftCheek": "Left cheek",
+      "nose": "Nose",
+      "chin": "Chin",
+      "chestUpperBack": "Chest & upper back"
+    },
+    "grades": {
+      "0": { "short": "0", "label": "No lesions" },
+      "1": { "short": "1", "label": "Comedones (≥1)" },
+      "2": { "short": "2", "label": "Papules (≥1)" },
+      "3": { "short": "3", "label": "Pustules (≥1)" },
+      "4": { "short": "4", "label": "Nodules / Cysts (≥1)" }
+    },
+    "thresholds": "GAGS severity (Doshi et al.): 0 Clear · 1–18 Mild · 19–30 Moderate · 31–38 Severe · 39–44 Very severe."
+  },
+  "acne_iga": {
+    "code": "Acne IGA",
+    "name": "Investigator's Global Assessment (Acne)",
+    "description": "FDA-standard 5-point static global clinical assessment for acne vulgaris (0 – 4).",
+    "options": {
+      "0": {
+        "title": "0 — Clear",
+        "desc": "Clear skin with no inflammatory or non-inflammatory lesions."
+      },
+      "1": {
+        "title": "1 — Almost clear",
+        "desc": "Rare non-inflammatory lesions with no more than rare papules."
+      },
+      "2": {
+        "title": "2 — Mild",
+        "desc": "Greater than Grade 1; some non-inflammatory lesions with no more than a few papules/pustules (no nodules)."
+      },
+      "3": {
+        "title": "3 — Moderate",
+        "desc": "Up to many non-inflammatory lesions and some inflammatory lesions, but no more than one small nodular lesion."
+      },
+      "4": {
+        "title": "4 — Severe",
+        "desc": "Up to many non-inflammatory and inflammatory lesions with a few nodular or cystic lesions."
+      }
+    },
+    "targetNote": "Standard clinical target: IGA 0/1 with at least a 2-grade improvement from baseline."
+  },
+  "vasi": {
+    "code": "VASI",
+    "name": "Vitiligo Area Scoring Index",
+    "description": "Estimates affected hand units (1% BSA each) multiplied by regional depigmentation percentage (Hamzavi et al., 0.00 – 100.00).",
+    "totalLabel": "Total T-VASI",
+    "facialLabel": "F-VASI (Head/Neck)",
+    "handUnits": "Hand units",
+    "handUnitsShort": "u.",
+    "maxHands": "Max {{max}} u.",
+    "depigmentation": "Depigmentation",
+    "subtotal": "Regional subtotal",
+    "regions": {
+      "headNeck": "Head & neck (F-VASI)",
+      "hands": "Hands",
+      "upperExtremities": "Upper extremities (excl. hands)",
+      "trunk": "Trunk",
+      "lowerExtremities": "Lower extremities (excl. feet)",
+      "feet": "Feet"
+    },
+    "depigmentationLabels": {
+      "0": "0% (No depigmentation)",
+      "10": "10% (Specks of depigmentation)",
+      "25": "25% (Pigmented area exceeds)",
+      "50": "50% (Equal pigmented/depigmented)",
+      "75": "75% (Depigmented area exceeds)",
+      "90": "90% (Specks of pigment)",
+      "100": "100% (Complete depigmentation)"
+    },
+    "formula": "Formula: VASI = Σ [Hand units × (% Depigmentation / 100)] · 1 hand unit ≈ 1% BSA.",
+    "thresholds": "Standard clinical endpoints: VASI50 / VASI75 (≥ 50% or ≥ 75% reduction in T-VASI / F-VASI)."
+  },
+  "ves": {
+    "code": "VES",
+    "name": "Vitiligo Extent Score",
+    "description": "Quantifies total affected body surface percentage across 19 anatomical areas using visual extent grades (van Geel et al.).",
+    "totalLabel": "VES extent",
+    "groups": {
+      "headGenital": "Head, neck & genital",
+      "trunk": "Anterior & posterior trunk",
+      "upperLimbs": "Upper extremities",
+      "lowerLimbs": "Lower extremities"
+    },
+    "areas": {
+      "face": "Face",
+      "neck": "Neck",
+      "chest": "Chest",
+      "abdomen": "Abdomen",
+      "upperBack": "Upper back",
+      "lowerBack": "Lower back / Buttocks",
+      "genital": "Genital area",
+      "rightUpperArm": "Right upper arm",
+      "leftUpperArm": "Left upper arm",
+      "rightForearm": "Right forearm",
+      "leftForearm": "Left forearm",
+      "rightHand": "Right hand",
+      "leftHand": "Left hand",
+      "rightThigh": "Right thigh",
+      "leftThigh": "Left thigh",
+      "rightLowerLeg": "Right lower leg",
+      "leftLowerLeg": "Left lower leg",
+      "rightFoot": "Right foot",
+      "leftFoot": "Left foot"
+    },
+    "grades": {
+      "0": "0%",
+      "1": "1–5%",
+      "2": "6–25%",
+      "3": "26–50%",
+      "4": "51–75%",
+      "5": ">75%"
+    },
+    "thresholds": "Extent reference: < 5% Mild / localized · 5–24.9% Moderate · ≥ 25% Extensive / generalized."
+  }
+}

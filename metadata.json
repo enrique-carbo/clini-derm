@@ -1,0 +1,6 @@
+{
+  "name": "CliniDerm — Clinimetría Dermatológica",
+  "description": "Plataforma clínica offline-first de clinimetría dermatológica con escalas por patología, informes exportables y copias de seguridad cifradas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
