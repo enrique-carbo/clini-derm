@@ -1,0 +1,103 @@
+# Arquitectura
+
+## Resumen
+
+CliniDerm es una SPA offline-first. No hay backend: el navegador es el sistema de registro. La app se sirve como PWA y guarda los datos clínicos en IndexedDB, con `localStorage` para preferencias y el borrador en curso.
+
+```text
+UI (React)
+  └─ Zustand (slices + selectores)
+       ├─ db/repository.ts ── Dexie ── IndexedDB
+       └─ persist (localStorage: preferencias + borrador)
+```
+
+## Estructura
+
+```text
+src/
+  components/ui/        Primitivos (Button, Card, Input, Modal, Select, Tabs, ConfirmDialog…)
+  components/layout/    AppShell, TopBar, Sidebar, navegación móvil, banners
+  features/
+    pathology/          Registro de patologías y escalas disponibles
+    patients/           Pacientes, historial, backups
+    reports/            PDF, Markdown, CSV y vista previa
+    scales/             Calculadoras, fórmulas, tipos, numeración de lesiones y tests
+  db/                   Dexie, repositorio local, cifrado y backups
+  hooks/                Hooks globales (online, tema, PWA, almacenamiento persistente)
+  lib/                  i18n, utilidades, versiones
+  locales/              Traducciones es/en por namespace
+  store/                Zustand: slices, tipos y selectores atómicos
+```
+
+Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `store` y `db`; los primitivos de `ui` no conocen el dominio clínico.
+
+## Estado
+
+- Store único en `src/store/index.ts`, compuesto por slices:
+  - `settingsSlice`: tema, idioma, patología activa, perfil del facultativo.
+  - `uiSlice`: vista, escala activa, modales y toast.
+  - `clinicalSlice`: pacientes, evaluaciones, borrador y acciones clínicas.
+  - `connectivitySlice`: estado online/offline para el aviso visual.
+- Los componentes usan **selectores atómicos** (`selectDraft`, `selectPatients`…) o funciones estables del store; nunca desestructuran el store completo.
+- `persist` guarda solo: tema, idioma, patología activa, paciente seleccionado, perfil y **borrador**. El resto se reconstruye desde IndexedDB.
+- `version: 2` + `migrate`: descarta borradores de esquemas antiguos.
+
+## Persistencia local
+
+- Dexie `cliniderm_db`, versión 2:
+  - `patients`: `id, recordId, fullName, updatedAt`.
+  - `assessments`: `id, patientId, pathology, visitDate, updatedAt`.
+  - La antigua tabla `syncQueue` se eliminó; no hay cola de sincronización.
+- `src/db/repository.ts` es la única puerta de escritura a Dexie. No llames a `db.*` desde componentes.
+- Al guardar una evaluación se recalcula `scores` desde el borrador y se persiste el registro completo.
+
+## Borrador y guardado
+
+- El borrador es la evaluación en edición. Se persiste en `localStorage`, así que recargar, cerrar el navegador o actualizar la PWA no pierde trabajo.
+- `draftState.ts` distingue:
+  - `hasDraftContent`: hay algo introducido (escalas, notas, lesión).
+  - `hasUnsavedChanges`: el borrador difiere del registro guardado con su mismo `id`.
+- Guardar:
+  1. Exige paciente y al menos una escala realmente evaluada de la patología activa.
+  2. Muestra un diálogo de confirmación con paciente, fecha y escalas.
+  3. Nunca inventa una evaluación vacía.
+- Acciones destructivas:
+  - "Nueva evaluación" confirma solo si hay cambios sin guardar.
+  - "Reiniciar escalas" confirma si hay escalas evaluadas.
+  - Los registros ya guardados no se modifican.
+
+## PWA
+
+- `vite-plugin-pwa` con `registerType: 'prompt'` e `injectRegister: null`.
+- El registro se hace desde `useServiceWorkerUpdate` (`virtual:pwa-register`).
+- Una versión nueva muestra un banner ("Actualizar ahora / Más tarde") y **nunca recarga sola**.
+- El borrador persistente hace seguro el reload, pero la decisión sigue siendo del usuario.
+
+## i18n y tema
+
+- `react-i18next` con backend de carga diferida; namespaces `common`, `scales`, `report`.
+- Idiomas `es` (fallback) y `en`; paridad de claves obligatoria.
+- El tema usa variables CSS semánticas (`--surface-*`, `--text-*`, `--border-*`, `--accent`) y `.dark`. Un script inline en `index.html` evita el FOUC leyendo `theme` de `localStorage`.
+
+## Informes y versiones
+
+- `pdfGenerator`, `markdownGenerator` y `csvGenerator` reciben la función `t` y los datos; no acceden al store.
+- Todo informe incluye descargo clínico, fecha y versiones:
+  - `APP_VERSION`: `package.json`, inyectada por Vite (`__APP_VERSION__`).
+  - `CLINIMETRIC_ENGINE_VERSION`: `src/lib/appInfo.ts`, manual.
+- El CSV y los informes son **texto plano**: contienen datos identificativos. No son backups cifrados.
+
+## Pruebas
+
+- Vitest. Se prueban módulos puros: fórmulas, invariantes, numeración de lesiones, estado del borrador y criptografía.
+- No hay E2E todavía; el flujo crítico se verifica manualmente (paciente → escala → guardar → informe → backup/restore).
+
+## Deuda conocida
+
+- Cifrado en reposo (IndexedDB/localStorage) y bloqueo por inactividad.
+- Sin auditoría de acceso ni autenticación: la seguridad depende del dispositivo y del cifrado de disco.
+- jsPDF/html2canvas se cargan en el bundle inicial; pendiente de carga diferida.
+- Accesibilidad del `Modal`: falta focus trap, foco inicial/restaurado y bloqueo de scroll.
+- "Reiniciar escala" dentro de cada calculadora no pide confirmación.
+- Tests de store, backups e informes; E2E del flujo clínico.
+- Fuentes de Google: pendiente de autoalojar (privacidad y offline).

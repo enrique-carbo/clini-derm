@@ -84,6 +84,13 @@ Cada informe incluye:
 - Versión del motor clinimétrico (`src/lib/appInfo.ts`). **Debe subirse a mano** cuando cambie una fórmula, un umbral o una variante de escala.
 - Fecha de emisión y paginación.
 
+## Documentación
+
+- [Índice](docs/README.md)
+- [Arquitectura](docs/arquitectura.md)
+- [Clinimetría](docs/clinimetria.md)
+- [Datos y backups](docs/datos-y-backups.md)
+
 ## Estructura
 
 ```text
@@ -118,4 +125,4 @@ La suite cubre las fórmulas clinimétricas, las invariantes anatómicas, la num
 
 ## Estado
 
-Versión `0.1.0` (pre-release). Pendiente: cifrado en reposo (IndexedDB/localStorage), auditoría de acceso, accesibilidad del modal, carga diferida del generador de PDF y documentación ampliada en `/docs`.
+Versión `0.1.0` (pre-release). Pendiente: cifrado en reposo (IndexedDB/localStorage), auditoría de acceso, accesibilidad del modal, carga diferida del generador de PDF y confirmación en los reinicios por escala.
