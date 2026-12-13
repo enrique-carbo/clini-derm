@@ -124,6 +124,15 @@ La suite cubre las fórmulas clinimétricas, las invariantes anatómicas, la num
 2. Sirve `dist/` por **HTTPS** (obligatorio para WebCrypto y PWA).
 3. Comprueba que el service worker se registra y que la app carga sin conexión.
 
+### Cloudflare Pages
+
+- Rama de producción: `main`.
+- Comando de instalación: `pnpm install --frozen-lockfile`.
+- Comando de build: `pnpm build`.
+- Directorio de salida: `dist`.
+- Node: 22 (fijado en `.nvmrc`); el proyecto exige `^20.19.0 || >=22.12.0`.
+- La integración con GitHub debe estar conectada en *Settings → Builds & deployments / Git connection*. Si aparece el aviso *"This project is disconnected from your Git account"*, los pushes no disparan despliegues: hay que reconectar y pulsar *Retry deployment*.
+
 ## Estado
 
 Versión `0.1.0` (pre-release). Pendiente: cifrado en reposo (IndexedDB/localStorage) y auditoría de acceso.
