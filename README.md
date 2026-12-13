@@ -16,6 +16,7 @@ Los datos clínicos viven **solo en el dispositivo** (IndexedDB). No hay servido
 - PWA instalable: funciona sin conexión y avisa cuando hay una versión nueva, sin recargar sola.
 - Interfaz en español e inglés, tema claro/oscuro/sistema.
 - Borrador persistente: recargar o actualizar la app no pierde la evaluación en curso.
+- Carga bajo demanda: cada calculadora y el generador de PDF se descargan solo cuando se usan. Fuentes autoalojadas y CSP en producción.
 
 ## Escalas por patología
 
@@ -124,4 +125,4 @@ La suite cubre las fórmulas clinimétricas, las invariantes anatómicas, la num
 
 ## Estado
 
-Versión `0.1.0` (pre-release). Pendiente: cifrado en reposo (IndexedDB/localStorage), auditoría de acceso, accesibilidad del modal, carga diferida del generador de PDF y confirmación en los reinicios por escala.
+Versión `0.1.0` (pre-release). Pendiente: cifrado en reposo (IndexedDB/localStorage), auditoría de acceso, accesibilidad del modal y confirmación en los reinicios por escala.

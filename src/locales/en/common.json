@@ -20,7 +20,8 @@
     "mobileNavigation": "Mobile navigation",
     "errorTitle": "Something went wrong",
     "errorBody": "The app could not continue. Saved data and the in-progress draft are kept on this device; reload to recover them.",
-    "errorReload": "Reload application"
+    "errorReload": "Reload application",
+    "loading": "Loading…"
   },
   "save": {
     "title": "Confirm assessment",

@@ -77,11 +77,13 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 
 - `react-i18next` con backend de carga diferida; namespaces `common`, `scales`, `report`.
 - Idiomas `es` (fallback) y `en`; paridad de claves obligatoria.
-- El tema usa variables CSS semánticas (`--surface-*`, `--text-*`, `--border-*`, `--accent`) y `.dark`. Un script inline en `index.html` evita el FOUC leyendo `theme` de `localStorage`.
+- Las fuentes se autoalojan en `public/fonts/` y se declaran en `index.css`: cero peticiones a servicios externos.
+- CSP: en producción un plugin de Vite inyecta un `<meta>` con `script-src 'self'` y el hash del único script inline del tema; en desarrollo se aplica por cabecera con permisos relajados para HMR.
 
 ## Informes y versiones
 
-- `pdfGenerator`, `markdownGenerator` y `csvGenerator` reciben la función `t` y los datos; no acceden al store.
+- `pdfGenerator` se importa dinámicamente desde la vista previa: jsPDF/html2canvas no se descargan hasta que se pulsa "Descargar PDF".
+- Las calculadoras y la barra de lesiones se registran en `features/scales/scaleComponents.ts` con `React.lazy`: solo se carga la escala abierta. Nunca las importes estáticamente en `ScaleWorkbench`.
 - Todo informe incluye descargo clínico, fecha y versiones:
   - `APP_VERSION`: `package.json`, inyectada por Vite (`__APP_VERSION__`).
   - `CLINIMETRIC_ENGINE_VERSION`: `src/lib/appInfo.ts`, manual.
@@ -101,8 +103,6 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 
 - Cifrado en reposo (IndexedDB/localStorage) y bloqueo por inactividad.
 - Sin auditoría de acceso ni autenticación: la seguridad depende del dispositivo y del cifrado de disco.
-- jsPDF/html2canvas se cargan en el bundle inicial; pendiente de carga diferida.
 - Accesibilidad del `Modal`: falta focus trap, foco inicial/restaurado y bloqueo de scroll.
 - "Reiniciar escala" dentro de cada calculadora no pide confirmación.
 - Tests de store, backups e informes; E2E del flujo clínico.
-- Fuentes de Google: pendiente de autoalojar (privacidad y offline).

@@ -22,7 +22,6 @@ import {
   downloadClinicalMarkdownReport,
   generateClinicalMarkdownString,
 } from './markdownGenerator';
-import { generateClinicalPdfReport } from './pdfGenerator';
 
 type PreviewMode = 'summary' | 'markdown';
 
@@ -45,6 +44,7 @@ export function ReportPreviewModal() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [copiedMarkdown, setCopiedMarkdown] = useState(false);
   const [savedProfileFeedback, setSavedProfileFeedback] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const profileTimerRef = useRef<number | null>(null);
 
@@ -141,9 +141,12 @@ export function ReportPreviewModal() {
     }, 2200);
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     setIsGenerating(true);
+    setPdfError(null);
     try {
+      // jsPDF and html2canvas are only needed when the user exports a PDF.
+      const { generateClinicalPdfReport } = await import('./pdfGenerator');
       generateClinicalPdfReport({
         assessment: targetAssessment,
         patient,
@@ -155,6 +158,9 @@ export function ReportPreviewModal() {
         t,
       });
       closeReportModal();
+    } catch (error) {
+      console.error('PDF generation failed', error);
+      setPdfError(t('report:pdfError'));
     } finally {
       setIsGenerating(false);
     }
@@ -377,6 +383,15 @@ export function ReportPreviewModal() {
           </p>
         </div>
 
+        {pdfError ? (
+          <div
+            role="alert"
+            className="rounded-lg border border-[var(--status-severe)] px-3.5 py-2.5 text-xs text-[var(--status-severe)]"
+          >
+            {pdfError}
+          </div>
+        ) : null}
+
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--border-subtle)] pt-4">
           <Button variant="ghost" size="sm" onClick={closeReportModal}>
             {t('common:patient.cancel')}
@@ -409,7 +424,7 @@ export function ReportPreviewModal() {
             variant="primary"
             size="sm"
             leftIcon={<FileDown className="h-4 w-4" />}
-            onClick={handleDownloadPdf}
+            onClick={() => void handleDownloadPdf()}
             disabled={isGenerating}
           >
             {isGenerating ? t('report:generating') : t('report:downloadPdf')}

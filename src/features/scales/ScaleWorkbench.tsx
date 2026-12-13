@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { FileDown, FilePlus2, RotateCcw, Save } from 'lucide-react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -25,35 +25,21 @@ import {
   getSeverityLevel,
 } from './calculators';
 import { hasUnsavedChanges } from './draftState';
-import { AaPredictiveCalculator } from './AaPredictiveCalculator';
-import { AascCalculator } from './AascCalculator';
-import { AbcdStolzCalculator } from './AbcdStolzCalculator';
-import { AcneIgaCalculator } from './AcneIgaCalculator';
-import { ChaosCluesCalculator } from './ChaosCluesCalculator';
-import { DermoscopyLesionBar } from './DermoscopyLesionBar';
-import { DlqiCalculator } from './DlqiCalculator';
-import { EasiCalculator } from './EasiCalculator';
-import { EvaPainCalculator } from './EvaPainCalculator';
-import { EvaPruritusCalculator } from './EvaPruritusCalculator';
-import { GagsCalculator } from './GagsCalculator';
-import { HsIgaCalculator } from './HsIgaCalculator';
-import { HurleyCalculator } from './HurleyCalculator';
-import { Ihs4Calculator } from './Ihs4Calculator';
-import { MenziesCalculator } from './MenziesCalculator';
-import { NapsiCalculator } from './NapsiCalculator';
-import { PasiCalculator } from './PasiCalculator';
-import { PgaCalculator } from './PgaCalculator';
-import { PoemCalculator } from './PoemCalculator';
-import { SaltCalculator } from './SaltCalculator';
-import { ScoradCalculator } from './ScoradCalculator';
-import { SevenPointCalculator } from './SevenPointCalculator';
-import { ThreePointCalculator } from './ThreePointCalculator';
-import { Uas7Calculator } from './Uas7Calculator';
-import { UctCalculator } from './UctCalculator';
-import { VasiCalculator } from './VasiCalculator';
-import { VesCalculator } from './VesCalculator';
+import {
+  DermoscopyLesionBarLazy,
+  SCALE_COMPONENTS,
+} from './scaleComponents';
 import { SaveAssessmentDialog } from './SaveAssessmentDialog';
 import type { ScaleId } from './types';
+
+function ScaleLoading() {
+  const { t } = useTranslation('common');
+  return (
+    <div className="flex min-h-[160px] items-center justify-center text-sm text-[var(--text-muted)]">
+      {t('app.loading')}
+    </div>
+  );
+}
 
 function formatScaleScore(
   scaleId: ScaleId,
@@ -110,6 +96,7 @@ export function ScaleWorkbench() {
   >(null);
 
   const allowedScales = getScalesForPathology(activePathology);
+  const ActiveScale = SCALE_COMPONENTS[activeScale];
   const summaryScores = computeSummaryScores(draft);
   const evaluatedScales = allowedScales.filter((scaleId) =>
     draft.evaluatedScales.includes(scaleId)
@@ -214,7 +201,11 @@ export function ScaleWorkbench() {
     <div className="flex flex-col gap-6">
       <PatientSelectorBar />
 
-      {activePathology === 'dermoscopy' ? <DermoscopyLesionBar /> : null}
+      {activePathology === 'dermoscopy' ? (
+        <Suspense fallback={<ScaleLoading />}>
+          <DermoscopyLesionBarLazy />
+        </Suspense>
+      ) : null}
 
       {/* Live Clinimetric Summary Strip */}
       <div className="flex gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-3 sm:overflow-visible sm:pb-0">
@@ -328,33 +319,9 @@ export function ScaleWorkbench() {
 
       {/* Active Scale Calculator Surface */}
       <Card padding="lg">
-        {activeScale === 'pasi' && <PasiCalculator />}
-        {activeScale === 'bsa' && <BsaCalculator />}
-        {activeScale === 'pga' && <PgaCalculator />}
-        {activeScale === 'dlqi' && <DlqiCalculator />}
-        {activeScale === 'napsi' && <NapsiCalculator />}
-        {activeScale === 'abcd_stolz' && <AbcdStolzCalculator />}
-        {activeScale === 'seven_point' && <SevenPointCalculator />}
-        {activeScale === 'menzies' && <MenziesCalculator />}
-        {activeScale === 'three_point' && <ThreePointCalculator />}
-        {activeScale === 'chaos_clues' && <ChaosCluesCalculator />}
-        {activeScale === 'salt' && <SaltCalculator />}
-        {activeScale === 'aasc' && <AascCalculator />}
-        {activeScale === 'aa_predictive' && <AaPredictiveCalculator />}
-        {activeScale === 'easi' && <EasiCalculator />}
-        {activeScale === 'scorad' && <ScoradCalculator />}
-        {activeScale === 'poem' && <PoemCalculator />}
-        {activeScale === 'eva_pruritus' && <EvaPruritusCalculator />}
-        {activeScale === 'ihs4' && <Ihs4Calculator />}
-        {activeScale === 'hurley' && <HurleyCalculator />}
-        {activeScale === 'hs_iga' && <HsIgaCalculator />}
-        {activeScale === 'eva_pain' && <EvaPainCalculator />}
-        {activeScale === 'uas7' && <Uas7Calculator />}
-        {activeScale === 'uct' && <UctCalculator />}
-        {activeScale === 'gags' && <GagsCalculator />}
-        {activeScale === 'acne_iga' && <AcneIgaCalculator />}
-        {activeScale === 'vasi' && <VasiCalculator />}
-        {activeScale === 'ves' && <VesCalculator />}
+        <Suspense fallback={<ScaleLoading />}>
+          <ActiveScale />
+        </Suspense>
       </Card>
 
       {/* Visit Date & Clinical Notes */}

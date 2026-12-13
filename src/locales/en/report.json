@@ -18,6 +18,7 @@
   "previewTabSummary": "Summary",
   "previewTabMarkdown": "Markdown (.md)",
   "generating": "Generating PDF...",
+  "pdfError": "Could not generate the PDF. Please try again.",
   "patientSection": "Patient & visit information",
   "resultsSection": "Clinimetric results",
   "breakdownSection": "Detailed scale breakdown",

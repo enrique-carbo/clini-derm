@@ -18,6 +18,7 @@
   "previewTabSummary": "Resumen",
   "previewTabMarkdown": "Markdown (.md)",
   "generating": "Generando PDF...",
+  "pdfError": "No se pudo generar el PDF. Inténtalo de nuevo.",
   "patientSection": "Datos del paciente y visita",
   "resultsSection": "Resultados clinimétricos",
   "breakdownSection": "Desglose técnico de escalas",

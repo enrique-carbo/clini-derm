@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { createHash } from 'node:crypto';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
@@ -8,6 +9,19 @@ import {VitePWA} from 'vite-plugin-pwa';
 const appPackage = JSON.parse(
   fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8')
 ) as { version?: string };
+
+// HMR and React Refresh need inline scripts and eval in development.
+const DEV_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "img-src 'self' data: blob:",
+  "connect-src 'self' ws: wss: blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
 
 export default defineConfig(() => {
   return {
@@ -90,6 +104,39 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      {
+        // Strict CSP only in production: the inline theme script is allowed by
+        // its own hash, so no 'unsafe-inline' is needed for scripts.
+        name: 'production-csp',
+        apply: 'build',
+        transformIndexHtml(html: string) {
+          const inlineScript = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+          const hash = inlineScript
+            ? `sha256-${createHash('sha256')
+                .update(inlineScript)
+                .digest('base64')}`
+            : null;
+          const content = [
+            "default-src 'self'",
+            `script-src 'self'${hash ? ` '${hash}'` : ''}`,
+            "style-src 'self' 'unsafe-inline'",
+            "font-src 'self'",
+            "img-src 'self' data: blob:",
+            "connect-src 'self' blob:",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+          ].join('; ');
+
+          return [
+            {
+              tag: 'meta',
+              attrs: { 'http-equiv': 'Content-Security-Policy', content },
+              injectTo: 'head-prepend',
+            },
+          ];
+        },
+      },
     ],
     resolve: {
       alias: {
@@ -97,6 +144,7 @@ export default defineConfig(() => {
       },
     },
     server: {
+      headers: { 'Content-Security-Policy': DEV_CSP },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

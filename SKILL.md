@@ -21,10 +21,13 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
 - `components/ui`: primitivos agnósticos (Button, Input, Modal, ConfirmDialog…). No conocen el dominio clínico.
 - `features/*`: módulos autocontenidos (pathology, patients, reports, scales).
 - `store/`: Zustand con slices (`settings`, `ui`, `clinical`, `connectivity`) y selectores atómicos.
+- `features/scales/scaleComponents.ts`: registro `lazy` de calculadoras; **no importarlas estáticamente** en `ScaleWorkbench`.
 - `db/`: Dexie + repositorio local. **Ningún componente escribe directamente en Dexie.**
 - `lib/`: i18n, utilidades y versiones.
 - `hooks/`: hooks globales.
 - No metas lógica de negocio en componentes de layout.
+- El generador de PDF se importa dinámicamente desde `ReportPreviewModal`; jsPDF/html2canvas no deben entrar en el bundle inicial.
+- Las fuentes están en `public/fonts/` y la CSP se inyecta en el build de producción (hash del script inline del tema). No reintroduzcas recursos externos.
 
 ## Estado
 
@@ -97,11 +100,9 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
 
 - Cifrado en reposo y bloqueo por inactividad.
 - Sin autenticación ni auditoría.
-- jsPDF/html2canvas en el bundle inicial.
-- Focus trap y foco inicial/restaurado en `Modal`.
+- Accesibilidad del `Modal`: focus trap y foco inicial/restaurado.
 - Confirmación en "Reiniciar escala" de cada calculadora.
 - Tests de store, backups e informes; E2E del flujo clínico.
-- Fuentes de Google sin autoalojar.
 
 ## Evita
 
