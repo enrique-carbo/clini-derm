@@ -5,7 +5,7 @@ import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { Modal } from '../../components/ui/Modal';
 import { cn } from '../../lib/cn';
-import { APP_VERSION, CLINIMETRIC_ENGINE_VERSION } from '../../lib/appInfo';
+import { getAssessmentVersions } from './reportVersions';
 import {
   selectAssessments,
   selectClinicianProfile,
@@ -91,6 +91,7 @@ export function ReportPreviewModal() {
     .sort((a, b) => a.visitDate.localeCompare(b.visitDate))[0];
 
   const pathologyScales = PATHOLOGY_REGISTRY[targetAssessment.pathology].scales;
+  const reportVersions = getAssessmentVersions(targetAssessment);
 
   const markdownContent = useMemo(
     () =>
@@ -370,8 +371,8 @@ export function ReportPreviewModal() {
           <p>{t('report:disclaimer')}</p>
           <p className="font-mono">
             {t('report:versionLine', {
-              appVersion: APP_VERSION,
-              engineVersion: CLINIMETRIC_ENGINE_VERSION,
+              appVersion: reportVersions.appVersion,
+              engineVersion: reportVersions.engineVersion,
             })}
           </p>
         </div>

@@ -15,7 +15,12 @@
     "iosGuideTitle": "Instalar CliniDerm en iPhone / iPad",
     "iosGuideStep1": "1. Toca el botón Compartir en la barra inferior de Safari.",
     "iosGuideStep2": "2. Desplázate y selecciona Añadir a la pantalla de inicio.",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "mainNavigation": "Navegación principal",
+    "mobileNavigation": "Navegación móvil",
+    "errorTitle": "Se produjo un error",
+    "errorBody": "La aplicación no pudo continuar. Los datos guardados y el borrador en curso se conservan en este dispositivo; vuelve a cargar para recuperarlos.",
+    "errorReload": "Recargar aplicación"
   },
   "save": {
     "title": "Confirmar evaluación",

@@ -26,7 +26,7 @@ import type {
   ScaleId,
 } from '../scales/types';
 import { PATHOLOGY_REGISTRY } from '../pathology/pathologyRegistry';
-import { APP_VERSION, CLINIMETRIC_ENGINE_VERSION } from '../../lib/appInfo';
+import { getAssessmentVersions } from './reportVersions';
 
 export interface PdfReportParams {
   assessment: AssessmentDraft | ClinicalAssessment;
@@ -80,6 +80,7 @@ export function generateClinicalPdfReport({
   t,
 }: PdfReportParams): void {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const versions = getAssessmentVersions(assessment);
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 16;
@@ -559,8 +560,8 @@ export function generateClinicalPdfReport({
 
   // Footer on every page: clinical disclaimer, traceability and pagination.
   const versionLine = t('report:versionLine', {
-    appVersion: APP_VERSION,
-    engineVersion: CLINIMETRIC_ENGINE_VERSION,
+    appVersion: versions.appVersion,
+    engineVersion: versions.engineVersion,
   });
   const totalPages = doc.getNumberOfPages();
 

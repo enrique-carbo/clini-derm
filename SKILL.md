@@ -40,6 +40,7 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
   1. Tests de cálculo e invariantes.
   2. Actualizar `docs/clinimetria.md`.
   3. Subir `CLINIMETRIC_ENGINE_VERSION` en `src/lib/appInfo.ts`.
+- Cada evaluación guarda `engineVersion`/`appVersion` al guardarse; los informes leen las versiones del registro (`getAssessmentVersions`). Nunca imprimas solo la versión actual del código.
 - No inventes evaluaciones: `saveDraftAssessment` solo guarda escalas realmente evaluadas y de la patología activa.
 - Mantén los rangos de `pdfGenerator`/`markdownGenerator` sincronizados con las fórmulas.
 - Variantes documentadas (VASI por unidades mano, Menzies con regla benigna, EASI 0–72) no se cambian sin decisión clínica explícita.
@@ -66,6 +67,7 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
 - Mantén paridad exacta de claves entre `es` y `en`.
 - Usa variables CSS semánticas (`--surface-*`, `--text-*`, `--border-*`, `--accent`); nada de colores sueltos.
 - Objetivos táctiles de 44 px en móvil, `aria-pressed`/`aria-selected` donde corresponda y foco visible.
+- `ErrorBoundary` envuelve la app en `main.tsx`: muestra un mensaje y botón de recarga ante errores de render; no elimines el mensaje de recuperación del borrador.
 - Los modales deben poder cerrarse con Escape y con el botón; el foco atrapado sigue pendiente (deuda conocida).
 - Respeta `prefers-reduced-motion`.
 

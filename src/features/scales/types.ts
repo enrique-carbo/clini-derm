@@ -431,6 +431,9 @@ export interface ClinicalAssessment extends AssessmentDraft {
   scores: ScaleScoresSummary;
   createdAt: string;
   updatedAt: string;
+  /** Versions used to compute `scores`. Absent in records saved before 0.1.0. */
+  engineVersion?: string;
+  appVersion?: string;
 }
 
 export interface PatientRecord {

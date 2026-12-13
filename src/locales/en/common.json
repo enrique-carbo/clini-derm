@@ -15,7 +15,12 @@
     "iosGuideTitle": "Install CliniDerm on iPhone / iPad",
     "iosGuideStep1": "1. Tap the Share button in the Safari toolbar.",
     "iosGuideStep2": "2. Scroll down and tap Add to Home Screen.",
-    "close": "Close"
+    "close": "Close",
+    "mainNavigation": "Main navigation",
+    "mobileNavigation": "Mobile navigation",
+    "errorTitle": "Something went wrong",
+    "errorBody": "The app could not continue. Saved data and the in-progress draft are kept on this device; reload to recover them.",
+    "errorReload": "Reload application"
   },
   "save": {
     "title": "Confirm assessment",

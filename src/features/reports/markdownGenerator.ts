@@ -25,7 +25,7 @@ import type {
   ScaleId,
 } from '../scales/types';
 import { PATHOLOGY_REGISTRY } from '../pathology/pathologyRegistry';
-import { APP_VERSION, CLINIMETRIC_ENGINE_VERSION } from '../../lib/appInfo';
+import { getAssessmentVersions } from './reportVersions';
 
 export interface MarkdownReportParams {
   assessment: AssessmentDraft | ClinicalAssessment;
@@ -110,9 +110,10 @@ export function generateClinicalMarkdownString({
   const lines: string[] = [];
   const pathologyTitle = t(`common:${PATHOLOGY_REGISTRY[assessment.pathology].titleKey}`);
   const generatedDate = new Date().toLocaleDateString();
+  const versions = getAssessmentVersions(assessment);
   const versionLine = t('report:versionLine', {
-    appVersion: APP_VERSION,
-    engineVersion: CLINIMETRIC_ENGINE_VERSION,
+    appVersion: versions.appVersion,
+    engineVersion: versions.engineVersion,
   });
 
   lines.push(`# ${t('report:title')}`);

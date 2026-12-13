@@ -80,8 +80,7 @@ La app queda en `http://localhost:3000`. No requiere variables de entorno.
 Cada informe incluye:
 
 - Descargo de responsabilidad clínica.
-- Versión de la aplicación (`package.json`, inyectada en el build).
-- Versión del motor clinimétrico (`src/lib/appInfo.ts`). **Debe subirse a mano** cuando cambie una fórmula, un umbral o una variante de escala.
+- Versión de la aplicación (`package.json`, inyectada en el build) y del motor clinimétrico (`src/lib/appInfo.ts`), **selladas en cada evaluación** e impresas en el informe. El motor se sube a mano cuando cambia una fórmula, un umbral o una variante.
 - Fecha de emisión y paginación.
 
 ## Documentación

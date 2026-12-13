@@ -40,6 +40,7 @@ import type {
   ScaleId,
 } from '../../features/scales/types';
 import { getScalesForPathology } from '../../features/pathology/pathologyRegistry';
+import { APP_VERSION, CLINIMETRIC_ENGINE_VERSION } from '../../lib/appInfo';
 import type { AppSliceCreator, ClinicalSlice } from '../types';
 
 function markScaleEvaluated(
@@ -1260,6 +1261,8 @@ export const createClinicalSlice: AppSliceCreator<ClinicalSlice> = (set, get) =>
       scores: computeSummaryScores(normalizedDraft),
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
+      engineVersion: CLINIMETRIC_ENGINE_VERSION,
+      appVersion: APP_VERSION,
     };
 
     await persistAssessmentRecord(record);

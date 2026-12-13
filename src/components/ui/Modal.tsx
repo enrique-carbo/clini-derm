@@ -1,5 +1,6 @@
 import { useEffect, useId, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/cn';
 
 export interface ModalProps {
@@ -20,6 +21,7 @@ export function Modal({
   children,
 }: ModalProps) {
   const titleId = useId();
+  const { t } = useTranslation('common');
 
   useEffect(() => {
     if (!open) return;
@@ -71,7 +73,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('app.close')}
             className="inline-flex h-11 w-11 sm:h-8 sm:w-8 -mr-2 sm:mr-0 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />

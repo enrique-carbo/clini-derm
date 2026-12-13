@@ -6,7 +6,8 @@
 
 - Las fórmulas, pesos y umbrales viven en `src/features/scales/calculators.ts`.
 - La UI solo presenta datos y llama a esas funciones.
-- `CLINIMETRIC_ENGINE_VERSION` (`src/lib/appInfo.ts`) debe subirse **en el mismo cambio** que altere una fórmula, un peso, un umbral o una variante de instrumento. Los informes imprimen esa versión.
+- `CLINIMETRIC_ENGINE_VERSION` (`src/lib/appInfo.ts`) debe subirse **en el mismo cambio** que altere una fórmula, un peso, un umbral o una variante de instrumento.
+- Cada evaluación guarda `engineVersion` y `appVersion` en el momento del guardado. El informe imprime **las versiones del registro**, no las del código actual, para no atribuir puntuaciones antiguas a reglas nuevas (`getAssessmentVersions` en `features/reports`). Los registros anteriores a 0.1.0 usan las constantes actuales como fallback.
 - Si esta tabla y el código discrepan, manda el código y hay que corregir la tabla.
 
 ## Escalas por patología
@@ -42,7 +43,27 @@
 | Vitíligo | VASI | 0.00 – 100.00 | Σ unidades_mano × % despigmentación; topes 9/4/14/33/36/4 |
 | Vitíligo | VES | 0.0 – 87.5 % | 19 áreas (pesos suman 100) × factor de grado (0, 0.025, 0.15, 0.375, 0.625, 0.875) |
 
-Cada instrumento debe llevar su cita bibliográfica original. **Pendiente:** completar referencias exactas en esta tabla.
+## Referencias orientativas
+
+**Revisar con el responsable clínico antes de usarlas como bibliografía formal.** El código implementa los instrumentos; las citas son una guía, no una validación.
+
+| Escala | Referencia |
+| --- | --- |
+| PASI | Fredriksson & Pettersson, 1978 |
+| DLQI | Finlay & Khan, 1994 |
+| NAPSI | Rich & Scher, 2003 |
+| EASI | Hanifin et al., 2001 |
+| SCORAD | European Task Force on Atopic Dermatitis, 1993 |
+| POEM | Charman et al., 2002 |
+| ABCD de Stolz | Stolz et al., 1994 |
+| 7 puntos | Argenziano et al., 1998 |
+| Menzies | Menzies et al., 1996 |
+| SALT | Olsen et al., 2004 |
+| IHS4 | Zouboulis et al., 2017 |
+| Hurley | Hurley, 1959 |
+| GAGS | Doshi et al., 1997 |
+
+**Pendiente de verificación:** BSA, PGA, EVA (prurito y dolor), 3 puntos, Chaos & Clues, AASc, puntuación predictiva de alopecia areata, HS-IGA, UAS7, UCT, Acne IGA y VES.
 
 ## Bandas de severidad
 

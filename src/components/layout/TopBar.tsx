@@ -31,7 +31,7 @@ export function TopBar() {
 
         {/* Zone 2: Clean single-line text navigation links (desktop; mobile uses bottom tab bar) */}
         <nav
-          aria-label="Main navigation"
+          aria-label={t('app.mainNavigation')}
           className="hidden lg:flex items-center gap-7"
         >
           {NAV_ITEMS.map((item) => {

@@ -85,7 +85,12 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 - Todo informe incluye descargo clínico, fecha y versiones:
   - `APP_VERSION`: `package.json`, inyectada por Vite (`__APP_VERSION__`).
   - `CLINIMETRIC_ENGINE_VERSION`: `src/lib/appInfo.ts`, manual.
+- Cada evaluación guarda ambas versiones al guardarse; el informe usa **las del registro** (`getAssessmentVersions`) con fallback para registros antiguos. Así un cambio de fórmula posterior no reescribe la procedencia de puntuaciones pasadas.
 - El CSV y los informes son **texto plano**: contienen datos identificativos. No son backups cifrados.
+
+## Robustez
+
+- `ErrorBoundary` envuelve la aplicación en `main.tsx`: ante un error de render muestra un mensaje y un botón de recarga en lugar de una pantalla en blanco. Los datos guardados y el borrador persisten.
 
 ## Pruebas
 
