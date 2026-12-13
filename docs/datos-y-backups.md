@@ -15,7 +15,7 @@
 ## Ciclo de vida
 
 - **Paciente**: alta/edición desde el modal; eliminarlo borra en cascada sus evaluaciones.
-- **Evaluación**: se guarda solo con paciente y al menos una escala evaluada de la patología activa. Los `scores` se recalculan en el guardado y se sellan con `engineVersion` y `appVersion`; el informe usa esas versiones, no las del código actual.
+- **Evaluación**: se guarda solo con paciente y al menos una escala evaluada de la patología activa. Los `scores` se recalculan y se sellan con `engineVersion`/`appVersion`. En dermatoscopia se asigna `lesionId`/`lesionNumber`; los registros legacy se migran al primer guardado.
 - **Borrador**: se conserva al recargar; "Nueva evaluación" lo reinicia (con confirmación si hay cambios sin guardar).
 - **Importación**: modo `merge` (añade/actualiza por `id`) o `replace` (vacía pacientes y evaluaciones y carga el backup).
 

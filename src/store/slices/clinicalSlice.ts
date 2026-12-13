@@ -1,5 +1,6 @@
 import { applyDatabaseBackup } from '../../db/backup';
 import {
+  backfillLegacyLesionId,
   loadInitialClinicalData,
   persistAssessmentRecord,
   persistPatientRecord,
@@ -40,6 +41,7 @@ import type {
   ScaleId,
 } from '../../features/scales/types';
 import { getScalesForPathology } from '../../features/pathology/pathologyRegistry';
+import { parseLesionNumber } from '../../features/scales/lesionNumbering';
 import { APP_VERSION, CLINIMETRIC_ENGINE_VERSION } from '../../lib/appInfo';
 import type { AppSliceCreator, ClinicalSlice } from '../types';
 
@@ -1165,6 +1167,8 @@ export const createClinicalSlice: AppSliceCreator<ClinicalSlice> = (set, get) =>
           pathology: target.pathology,
           visitDate: target.visitDate,
           lesionLabel: target.lesionLabel ?? '',
+          lesionId: target.lesionId,
+          lesionNumber: target.lesionNumber,
           lesionLocation: target.lesionLocation
             ? { ...target.lesionLocation }
             : null,
@@ -1246,11 +1250,37 @@ export const createClinicalSlice: AppSliceCreator<ClinicalSlice> = (set, get) =>
       ? state.assessments.find((a) => a.id === draft.id)
       : undefined;
 
+    const lesionLabel = draft.lesionLabel?.trim() ?? '';
+    let lesionId = draft.lesionId;
+    let lesionNumber = draft.lesionNumber;
+    let backfilledIds: string[] = [];
+
+    if (state.activePathology === 'dermoscopy' && lesionLabel) {
+      if (lesionNumber === undefined) {
+        const usedNumbers = state.assessments
+          .filter(
+            (a) => a.patientId === patientId && a.pathology === 'dermoscopy'
+          )
+          .map((a) => a.lesionNumber ?? parseLesionNumber(a.lesionLabel ?? ''))
+          .filter((value): value is number => value !== null);
+        lesionNumber = Math.max(0, ...usedNumbers) + 1;
+      }
+      lesionId ??= crypto.randomUUID();
+      backfilledIds = await backfillLegacyLesionId(
+        patientId,
+        lesionLabel,
+        lesionId,
+        lesionNumber
+      );
+    }
+
     const normalizedDraft: AssessmentDraft = {
       ...draft,
       patientId,
       pathology: state.activePathology,
-      lesionLabel: draft.lesionLabel?.trim() ?? '',
+      lesionLabel,
+      lesionId,
+      lesionNumber,
       lesionLocation: draft.lesionLocation ? { ...draft.lesionLocation } : null,
       evaluatedScales,
     };
@@ -1267,13 +1297,19 @@ export const createClinicalSlice: AppSliceCreator<ClinicalSlice> = (set, get) =>
 
     await persistAssessmentRecord(record);
 
+    const backfilled = new Set(backfilledIds);
+
     set(
       (prev) => {
         const filtered = prev.assessments.filter((a) => a.id !== record.id);
+        const assessments = [record, ...filtered]
+          .map((a) =>
+            backfilled.has(a.id) ? { ...a, lesionId, lesionNumber } : a
+          )
+          .sort((a, b) => b.visitDate.localeCompare(a.visitDate));
+
         return {
-          assessments: [record, ...filtered].sort((a, b) =>
-            b.visitDate.localeCompare(a.visitDate)
-          ),
+          assessments,
           draft: {
             ...normalizedDraft,
             id: record.id,

@@ -96,8 +96,10 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 
 ## Pruebas
 
-- Vitest. Se prueban módulos puros: fórmulas, invariantes, numeración de lesiones, estado del borrador y criptografía.
-- No hay E2E todavía; el flujo crítico se verifica manualmente (paciente → escala → guardar → informe → backup/restore).
+- Vitest para módulos puros: fórmulas, invariantes, numeración e identidad de lesiones, estado del borrador y criptografía.
+- Vitest usa `vitest.config.ts` y excluye `e2e/` (los ejecuta Playwright).
+- Playwright (`e2e/clinical-flow.spec.ts`) cubre el flujo crítico: paciente → PASI → guardado → historial → PDF y el ciclo de backup cifrado → restauración.
+- CI en `.github/workflows/ci.yml`: install, lint, tests, build y E2E.
 
 ## Deuda conocida
 
@@ -105,4 +107,4 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 - Sin auditoría de acceso ni autenticación: la seguridad depende del dispositivo y del cifrado de disco.
 - Accesibilidad del `Modal`: falta focus trap, foco inicial/restaurado y bloqueo de scroll.
 - "Reiniciar escala" dentro de cada calculadora no pide confirmación.
-- Tests de store, backups e informes; E2E del flujo clínico.
+- Tests de store, backups e informes; ampliar la cobertura E2E a todas las patologías.

@@ -13,10 +13,13 @@ export interface LesionSource {
   label: string;
   location: LesionLocation | null;
   createdAt?: string;
+  lesionId?: string;
+  lesionNumber?: number;
 }
 
 export interface NumberedLesion {
   key: string;
+  lesionId: string | null;
   label: string;
   location: LesionLocation | null;
   number: number;
@@ -36,37 +39,73 @@ export function labelShowsNumber(label: string, number: number): boolean {
   return new RegExp(`#\\s*${number}(?!\\d)`).test(label);
 }
 
+export function lesionIdentityKey(lesion: {
+  lesionId?: string;
+  lesionLabel?: string;
+}): string {
+  return lesion.lesionId
+    ? `id:${lesion.lesionId}`
+    : (lesion.lesionLabel ?? '').trim().toLowerCase();
+}
+
+export function isSameLesion(
+  a: { lesionId?: string; lesionLabel?: string },
+  b: { lesionId?: string; lesionLabel?: string }
+): boolean {
+  if (a.lesionId && b.lesionId) return a.lesionId === b.lesionId;
+
+  // Legacy records without an id still match by label.
+  return lesionIdentityKey(a) === lesionIdentityKey(b);
+}
+
 export function numberLesions(sources: LesionSource[]): NumberedLesion[] {
   const byKey = new Map<
     string,
-    { label: string; location: LesionLocation | null; createdAt: string }
+    {
+      lesionId: string | null;
+      label: string;
+      location: LesionLocation | null;
+      createdAt: string;
+      explicitNumber: number | null;
+    }
   >();
 
   for (const source of sources) {
     const label = source.label.trim();
     if (!label) continue;
-    const key = label.toLowerCase();
+    const key = source.lesionId
+      ? `id:${source.lesionId}`
+      : `label:${label.toLowerCase()}`;
     const createdAt = source.createdAt ?? '';
+    const explicitNumber = source.lesionNumber ?? parseLesionNumber(label);
     const existing = byKey.get(key);
 
     if (!existing) {
-      byKey.set(key, { label, location: source.location, createdAt });
+      byKey.set(key, {
+        lesionId: source.lesionId ?? null,
+        label,
+        location: source.location,
+        createdAt,
+        explicitNumber,
+      });
       continue;
     }
-    // Keep the first label seen but enrich the entry with any location or
-    // earlier creation timestamp found in later assessments.
+    // Keep the first label seen but enrich the entry with any location,
+    // earlier creation timestamp or explicit number found later.
     if (!existing.location && source.location) {
       existing.location = source.location;
     }
     if (createdAt && (!existing.createdAt || createdAt < existing.createdAt)) {
       existing.createdAt = createdAt;
     }
+    if (explicitNumber !== null && existing.explicitNumber === null) {
+      existing.explicitNumber = explicitNumber;
+    }
   }
 
   const entries = [...byKey.entries()].map(([key, value]) => ({
     key,
     ...value,
-    explicitNumber: parseLesionNumber(value.label),
   }));
 
   entries.sort((a, b) => {
@@ -100,6 +139,7 @@ export function numberLesions(sources: LesionSource[]): NumberedLesion[] {
     used.add(number);
     return {
       key: entry.key,
+      lesionId: entry.lesionId,
       label: entry.label,
       location: entry.location,
       number,

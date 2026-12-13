@@ -45,3 +45,32 @@ export async function removeAssessmentRecord(
 ): Promise<void> {
   await db.assessments.delete(assessmentId);
 }
+
+/** Gives legacy label-based lesions a stable id the first time they are saved. */
+export async function backfillLegacyLesionId(
+  patientId: string,
+  label: string,
+  lesionId: string,
+  lesionNumber: number
+): Promise<string[]> {
+  const normalized = label.trim().toLowerCase();
+  const rows = await db.assessments
+    .where('patientId')
+    .equals(patientId)
+    .toArray();
+  const updated: string[] = [];
+
+  await db.transaction('rw', db.assessments, async () => {
+    for (const row of rows) {
+      const matches =
+        row.pathology === 'dermoscopy' &&
+        !row.lesionId &&
+        (row.lesionLabel ?? '').trim().toLowerCase() === normalized;
+      if (!matches) continue;
+      await db.assessments.update(row.id, { lesionId, lesionNumber });
+      updated.push(row.id);
+    }
+  });
+
+  return updated;
+}

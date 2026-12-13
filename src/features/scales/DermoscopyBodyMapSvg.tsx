@@ -6,6 +6,7 @@ export interface SavedLesionMarker {
   index: number;
   label: string;
   location: LesionLocation;
+  lesionId?: string;
 }
 
 export const DEFAULT_REGION_COORDS: Record<

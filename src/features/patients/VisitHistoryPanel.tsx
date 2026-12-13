@@ -14,6 +14,7 @@ import {
 import { PATHOLOGY_REGISTRY } from '../pathology/pathologyRegistry';
 import { downloadClinicalCsvExport } from '../reports/csvGenerator';
 import { computeBaselineDeltaPercent } from '../scales/calculators';
+import { lesionIdentityKey } from '../scales/lesionNumbering';
 import type { PathologyId } from '../scales/types';
 import { PatientSelectorBar } from './PatientSelectorBar';
 
@@ -72,7 +73,7 @@ export function VisitHistoryPanel() {
       if (v.pathology !== 'dermoscopy') continue;
       const trimmed = (v.lesionLabel ?? '').trim();
       if (!trimmed) continue;
-      const key = trimmed.toLowerCase();
+      const key = lesionIdentityKey(v);
       if (!seen.has(key)) seen.set(key, trimmed);
     }
     return Array.from(seen.entries());
@@ -86,7 +87,7 @@ export function VisitHistoryPanel() {
       if (
         lesionFilter !== 'all' &&
         (v.pathology !== 'dermoscopy' ||
-          (v.lesionLabel ?? '').trim().toLowerCase() !== lesionFilter)
+          lesionIdentityKey(v) !== lesionFilter)
       ) {
         return false;
       }
@@ -108,7 +109,7 @@ export function VisitHistoryPanel() {
   const getBaselineKey = (visit: (typeof patientVisits)[number]) => {
     const lesionKey =
       visit.pathology === 'dermoscopy' && visit.lesionLabel?.trim()
-        ? `_${visit.lesionLabel.trim().toLowerCase()}`
+        ? `_${lesionIdentityKey(visit)}`
         : '';
     return `${visit.patientId}_${visit.pathology}${lesionKey}`;
   };

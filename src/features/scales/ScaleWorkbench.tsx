@@ -25,6 +25,7 @@ import {
   getSeverityLevel,
 } from './calculators';
 import { hasUnsavedChanges } from './draftState';
+import { isSameLesion } from './lesionNumbering';
 import {
   DermoscopyLesionBarLazy,
   SCALE_COMPONENTS,
@@ -121,7 +122,6 @@ export function ScaleWorkbench() {
   });
 
   // Find earliest saved baseline assessment for selected patient + pathology (+ lesion for dermoscopy)
-  const normalizedDraftLesion = (draft.lesionLabel ?? '').trim().toLowerCase();
   const patientVisits = assessments
     .filter(
       (a) =>
@@ -129,8 +129,8 @@ export function ScaleWorkbench() {
         a.patientId === selectedPatientId &&
         a.pathology === activePathology &&
         (activePathology !== 'dermoscopy' ||
-          !normalizedDraftLesion ||
-          (a.lesionLabel ?? '').trim().toLowerCase() === normalizedDraftLesion)
+          !draft.lesionLabel?.trim() ||
+          isSameLesion(draft, a))
     )
     .sort((a, b) => a.visitDate.localeCompare(b.visitDate));
   const baselineVisit = patientVisits[0];

@@ -9,6 +9,7 @@ pnpm install
 pnpm dev       # http://localhost:3000
 pnpm lint      # tsc --noEmit
 pnpm test      # Vitest
+pnpm test:e2e  # Playwright (necesita `pnpm exec playwright install chromium`)
 pnpm build
 pnpm preview
 ```
@@ -44,6 +45,7 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
   2. Actualizar `docs/clinimetria.md`.
   3. Subir `CLINIMETRIC_ENGINE_VERSION` en `src/lib/appInfo.ts`.
 - Cada evaluación guarda `engineVersion`/`appVersion` al guardarse; los informes leen las versiones del registro (`getAssessmentVersions`). Nunca imprimas solo la versión actual del código.
+- En dermatoscopia la lesión se identifica con `lesionId`; la etiqueta es solo presentación. Usa `isSameLesion` para comparar con el basal, nunca texto directo.
 - No inventes evaluaciones: `saveDraftAssessment` solo guarda escalas realmente evaluadas y de la patología activa.
 - Mantén los rangos de `pdfGenerator`/`markdownGenerator` sincronizados con las fórmulas.
 - Variantes documentadas (VASI por unidades mano, Menzies con regla benigna, EASI 0–72) no se cambian sin decisión clínica explícita.
@@ -83,8 +85,7 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
 ## Pruebas y calidad
 
 - `pnpm lint` y `pnpm test` deben pasar antes de terminar.
-- Tests actuales: fórmulas/invariantes, numeración de lesiones, estado del borrador y cifrado.
-- Para lógica nueva, extrae módulos puros y testéalos; evita tests que dependan de Dexie o del DOM.
+- Tests actuales: fórmulas/invariantes, numeración e identidad de lesiones, estado del borrador, cifrado y E2E del flujo clínico (Playwright). Para lógica nueva, extrae módulos puros y testéalos; evita tests que dependan de Dexie o del DOM.
 - No uses `any` ni `@ts-ignore`; el proyecto está libre de ambos.
 - Mantén los cambios pequeños y revisables.
 
@@ -102,7 +103,7 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
 - Sin autenticación ni auditoría.
 - Accesibilidad del `Modal`: focus trap y foco inicial/restaurado.
 - Confirmación en "Reiniciar escala" de cada calculadora.
-- Tests de store, backups e informes; E2E del flujo clínico.
+- Tests de store, backups e informes; ampliar E2E a todas las patologías.
 
 ## Evita
 

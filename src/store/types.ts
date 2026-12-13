@@ -108,7 +108,7 @@ export interface ClinicalSlice {
     input: Omit<PatientRecord, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }
   ) => Promise<PatientRecord>;
   deletePatient: (patientId: string) => Promise<void>;
-  updateDraftMeta: (fields: Partial<Pick<AssessmentDraft, 'visitDate' | 'notes' | 'patientId' | 'pathology' | 'lesionLabel' | 'lesionLocation'>>) => void;
+  updateDraftMeta: (fields: Partial<Pick<AssessmentDraft, 'visitDate' | 'notes' | 'patientId' | 'pathology' | 'lesionLabel' | 'lesionLocation' | 'lesionId' | 'lesionNumber'>>) => void;
   updatePasiRegion: (region: PasiRegionKey, patch: Partial<PasiRegionScore>) => void;
   updateBsaRegion: (region: BsaRegionKey, value: number) => void;
   setPgaValue: (value: PgaValue) => void;

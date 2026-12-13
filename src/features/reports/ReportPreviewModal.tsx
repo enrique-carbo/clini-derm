@@ -17,6 +17,7 @@ import {
 } from '../../store';
 import { PATHOLOGY_REGISTRY } from '../pathology/pathologyRegistry';
 import { computeSummaryScores, getSeverityLevel } from '../scales/calculators';
+import { isSameLesion } from '../scales/lesionNumbering';
 import type { ScaleScoresSummary } from '../scales/types';
 import {
   downloadClinicalMarkdownReport,
@@ -77,7 +78,6 @@ export function ReportPreviewModal() {
     ? savedAssessment.scores
     : computeSummaryScores(draft);
 
-  const targetLesionKey = (targetAssessment.lesionLabel ?? '').trim().toLowerCase();
   const baseline = assessments
     .filter(
       (a) =>
@@ -85,8 +85,8 @@ export function ReportPreviewModal() {
         a.patientId === targetAssessment.patientId &&
         a.pathology === targetAssessment.pathology &&
         (targetAssessment.pathology !== 'dermoscopy' ||
-          !targetLesionKey ||
-          (a.lesionLabel ?? '').trim().toLowerCase() === targetLesionKey)
+          !targetAssessment.lesionLabel?.trim() ||
+          isSameLesion(targetAssessment, a))
     )
     .sort((a, b) => a.visitDate.localeCompare(b.visitDate))[0];
 

@@ -9,7 +9,7 @@ Los datos clínicos viven **solo en el dispositivo** (IndexedDB). No hay servido
 ## Qué incluye
 
 - Registro de pacientes y visitas con historial longitudinal.
-- Comparación contra la visita basal (incluye PASI 75/90).
+- Comparación contra la visita basal (incluye PASI 75/90) con lesiones de dermatoscopia identificadas de forma estable.
 - Informes PDF y Markdown con descargo, versiones y paginación.
 - Exportación CSV del historial.
 - Copias de seguridad cifradas con contraseña y restauración (también acepta backups antiguos sin cifrar).
@@ -64,7 +64,8 @@ La app queda en `http://localhost:3000`. No requiere variables de entorno.
 | `pnpm build` | Build de producción en `dist/`. |
 | `pnpm preview` | Sirve el build localmente. |
 | `pnpm lint` | Comprobación de tipos (`tsc --noEmit`). |
-| `pnpm test` | Tests con Vitest. |
+| `pnpm test` | Tests unitarios con Vitest. |
+| `pnpm test:e2e` | Tests de extremo a extremo con Playwright (flujo clínico y backups). |
 | `pnpm clean` | Borra `dist/` y `dev-dist/`. |
 
 ## Datos y privacidad
@@ -115,7 +116,7 @@ src/
 pnpm test
 ```
 
-La suite cubre las fórmulas clinimétricas, las invariantes anatómicas, la numeración estable de lesiones, el estado del borrador y el cifrado de backups.
+La suite cubre las fórmulas clinimétricas, las invariantes anatómicas, la numeración e identidad de lesiones, el estado del borrador y el cifrado. Los E2E cubren el flujo clínico y el ciclo de backup. CI ejecuta lint, tests, build y E2E en cada cambio.
 
 ## Despliegue
 

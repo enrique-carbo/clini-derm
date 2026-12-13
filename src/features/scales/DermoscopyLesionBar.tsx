@@ -35,6 +35,7 @@ interface ExistingLesionItem {
   label: string;
   location: LesionLocation | null;
   number: number;
+  lesionId: string | null;
 }
 
 export function DermoscopyLesionBar() {
@@ -67,6 +68,8 @@ export function DermoscopyLesionBar() {
           label: a.lesionLabel ?? '',
           location: a.lesionLocation ?? null,
           createdAt: a.createdAt,
+          lesionId: a.lesionId,
+          lesionNumber: a.lesionNumber,
         }))
     );
 
@@ -74,6 +77,7 @@ export function DermoscopyLesionBar() {
       label: lesion.label,
       location: lesion.location,
       number: lesion.number,
+      lesionId: lesion.lesionId,
     }));
 
     const markers: SavedLesionMarker[] = numbered.flatMap((lesion) =>
@@ -83,6 +87,7 @@ export function DermoscopyLesionBar() {
               index: lesion.number,
               label: lesion.label,
               location: lesion.location,
+              lesionId: lesion.lesionId ?? undefined,
             },
           ]
         : []
@@ -94,29 +99,33 @@ export function DermoscopyLesionBar() {
   const nextLesionNumber =
     existingLesions.reduce((max, lesion) => Math.max(max, lesion.number), 0) + 1;
 
-  const computeNextLabelForRegion = (region: LesionRegionKey): string => {
+  const computeLesionMeta = (region: LesionRegionKey) => {
     const regionText = t(`lesion.regions.${region}`);
     const trimmed = lesionValue.trim();
+    const lesionId = draft.lesionId ?? crypto.randomUUID();
+    const lesionNumber = draft.lesionNumber ?? nextLesionNumber;
 
-    if (!trimmed) {
-      return `${regionText} · ${t('lesion.defaultName')} #${nextLesionNumber}`;
-    }
-
-    for (const key of QUICK_REGION_KEYS) {
-      const candidatePrefix = `${t(`lesion.regions.${key}`)} ·`;
-      if (trimmed.toLowerCase().startsWith(candidatePrefix.toLowerCase())) {
-        const suffix = trimmed.slice(candidatePrefix.length).trim();
-        return suffix ? `${regionText} · ${suffix}` : `${regionText} · `;
+    const resolveLabel = (): string => {
+      if (!trimmed) {
+        return `${regionText} · ${t('lesion.defaultName')} #${lesionNumber}`;
       }
-    }
+      for (const key of QUICK_REGION_KEYS) {
+        const candidatePrefix = `${t(`lesion.regions.${key}`)} ·`;
+        if (trimmed.toLowerCase().startsWith(candidatePrefix.toLowerCase())) {
+          const suffix = trimmed.slice(candidatePrefix.length).trim();
+          return suffix ? `${regionText} · ${suffix}` : `${regionText} · `;
+        }
+      }
+      return lesionValue;
+    };
 
-    return lesionValue;
+    return { label: resolveLabel(), lesionId, lesionNumber };
   };
 
   const handlePickSvgLocation = (location: LesionLocation) => {
     updateDraftMeta({
       lesionLocation: location,
-      lesionLabel: computeNextLabelForRegion(location.region),
+      ...computeLesionMeta(location.region),
     });
   };
 
@@ -134,18 +143,17 @@ export function DermoscopyLesionBar() {
 
     updateDraftMeta({
       lesionLocation: nextLocation,
-      lesionLabel: computeNextLabelForRegion(regionKey),
+      ...computeLesionMeta(regionKey),
     });
     inputRef.current?.focus();
   };
 
-  const handleSelectExistingLesion = (
-    label: string,
-    location: LesionLocation | null
-  ) => {
+  const handleSelectExistingLesion = (item: ExistingLesionItem) => {
     updateDraftMeta({
-      lesionLabel: label,
-      lesionLocation: location ? { ...location } : null,
+      lesionLabel: item.label,
+      lesionLocation: item.location ? { ...item.location } : null,
+      lesionId: item.lesionId ?? crypto.randomUUID(),
+      lesionNumber: item.number,
     });
   };
 
@@ -189,7 +197,12 @@ export function DermoscopyLesionBar() {
               markers={svgMarkers}
               onPickLocation={handlePickSvgLocation}
               onSelectMarker={(marker) =>
-                handleSelectExistingLesion(marker.label, marker.location)
+                handleSelectExistingLesion({
+                  label: marker.label,
+                  location: marker.location,
+                  number: marker.index,
+                  lesionId: marker.lesionId ?? null,
+                })
               }
             />
             <div className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2 text-[11px] text-[var(--text-muted)]">
@@ -291,9 +304,7 @@ export function DermoscopyLesionBar() {
                   <button
                     key={item.label}
                     type="button"
-                    onClick={() =>
-                      handleSelectExistingLesion(item.label, item.location)
-                    }
+                    onClick={() => handleSelectExistingLesion(item)}
                     aria-pressed={active}
                     className={cn(
                       'min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)]',

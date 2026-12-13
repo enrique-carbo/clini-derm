@@ -90,6 +90,7 @@ Implementadas en `getSeverityLevel`. Si cambias una, actualiza esta tabla y sube
 
 ## Variantes y decisiones documentadas
 
+- **Identidad de lesión**: cada lesión tiene `lesionId` estable y un `lesionNumber`; la etiqueta puede renombrarse sin romper la comparación con el basal (`isSameLesion`). Los registros antiguos se migran al primer guardado, agrupando por etiqueta.
 - **VASI** usa el modelo de unidades mano (9/4/14/33/36/4), no la distribución porcentual clásica 10/20/30/40. El T-VASI va de 0 a 100. La **F-VASI** que muestra el informe es el subtotal de cabeza/cuello (máximo 9 en este modelo), no un porcentaje facial independiente.
 - **Menzies**: si se cumple una regla benigna, `computeSummaryScores` guarda 0 aunque existan criterios positivos, para reflejar el resultado del cribado. Es un comportamiento conocido: no conserva el conteo positivo en el resumen.
 - **PASI**: el total se calcula con los valores en crudo y se redondea a 1 decimal; los subtotales se redondean solo para visualización.

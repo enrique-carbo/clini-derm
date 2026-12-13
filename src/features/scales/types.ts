@@ -395,6 +395,9 @@ export interface AssessmentDraft {
   visitDate: string;
   lesionLabel?: string;
   lesionLocation?: LesionLocation | null;
+  /** Stable lesion identity; labels can be renamed without losing history. */
+  lesionId?: string;
+  lesionNumber?: number;
   notes: string;
   pasi: PasiData;
   bsa: BsaData;
