@@ -126,4 +126,4 @@ La suite cubre las fórmulas clinimétricas, las invariantes anatómicas, la num
 
 ## Estado
 
-Versión `0.1.0` (pre-release). Pendiente: cifrado en reposo (IndexedDB/localStorage), auditoría de acceso, accesibilidad del modal y confirmación en los reinicios por escala.
+Versión `0.1.0` (pre-release). Pendiente: cifrado en reposo (IndexedDB/localStorage) y auditoría de acceso.

@@ -73,3 +73,4 @@ export const selectSelectedPatientId = (s: AppStoreState) => s.selectedPatientId
 export const selectDraft = (s: AppStoreState) => s.draft;
 
 export const selectIsOnline = (s: AppStoreState) => s.isOnline;
+export const selectPendingScaleReset = (s: AppStoreState) => s.pendingScaleReset;

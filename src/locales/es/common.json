@@ -38,7 +38,10 @@
     "resetTitle": "¿Reiniciar todas las escalas?",
     "resetBody": "Se borrarán las escalas del borrador actual. Se conservan la fecha, la lesión y las notas.",
     "confirmNew": "Descartar y empezar",
-    "confirmReset": "Reiniciar escalas"
+    "confirmReset": "Reiniciar escalas",
+    "scaleTitle": "¿Reiniciar esta escala?",
+    "scaleBody": "Se borrarán los valores de {{scale}} en el borrador actual.",
+    "confirmResetScale": "Reiniciar escala"
   },
   "nav": {
     "workspace": "Evaluación",

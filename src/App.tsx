@@ -7,6 +7,7 @@ import { VisitHistoryPanel } from './features/patients/VisitHistoryPanel';
 import { ClinicianProfileModal } from './features/reports/ClinicianProfileModal';
 import { ReportPreviewModal } from './features/reports/ReportPreviewModal';
 import { ScaleWorkbench } from './features/scales/ScaleWorkbench';
+import { ScaleResetConfirmDialog } from './features/scales/ScaleResetConfirmDialog';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { useThemeEffect } from './hooks/useThemeEffect';
 import i18n from './lib/i18n';
@@ -49,6 +50,7 @@ export default function App() {
       <ReportPreviewModal />
       <ClinicianProfileModal />
       <BackupModal />
+      <ScaleResetConfirmDialog />
     </AppShell>
   );
 }

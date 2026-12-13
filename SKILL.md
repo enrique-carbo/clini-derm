@@ -19,7 +19,7 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
 ## Arquitectura
 
 - SPA React 19 + TypeScript estricto, Vite 8, Tailwind 4.
-- `components/ui`: primitivos agnósticos (Button, Input, Modal, ConfirmDialog…). No conocen el dominio clínico.
+- `components/ui`: primitivos agnósticos (Button, Input, Modal, ConfirmDialog…). No conocen el dominio clínico. `Modal` gestiona foco, Escape y scroll.
 - `features/*`: módulos autocontenidos (pathology, patients, reports, scales).
 - `store/`: Zustand con slices (`settings`, `ui`, `clinical`, `connectivity`) y selectores atómicos.
 - `features/scales/scaleComponents.ts`: registro `lazy` de calculadoras; **no importarlas estáticamente** en `ScaleWorkbench`.
@@ -62,7 +62,7 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
 ## Guardado y acciones destructivas
 
 - Guardar exige paciente + al menos una escala evaluada; muestra diálogo de confirmación.
-- "Nueva evaluación" solo confirma si `hasUnsavedChanges`; "Reiniciar escalas" confirma si hay escalas evaluadas.
+- "Nueva evaluación" solo confirma si `hasUnsavedChanges`; "Reiniciar escalas" confirma si hay escalas evaluadas; "Reiniciar escala" usa `pendingScaleReset`.
 - Los registros ya guardados no se modifican al reiniciar el borrador.
 - Cualquier nueva acción destructiva debe usar `ConfirmDialog`.
 
@@ -101,9 +101,7 @@ Node `^20.19.0` o `>=22.12.0`. Gestor: pnpm 12. Sin variables de entorno.
 
 - Cifrado en reposo y bloqueo por inactividad.
 - Sin autenticación ni auditoría.
-- Accesibilidad del `Modal`: focus trap y foco inicial/restaurado.
-- Confirmación en "Reiniciar escala" de cada calculadora.
-- Tests de store, backups e informes; ampliar E2E a todas las patologías.
+- Ampliar E2E a todas las patologías.
 
 ## Evita
 

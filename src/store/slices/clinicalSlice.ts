@@ -60,6 +60,7 @@ export const createClinicalSlice: AppSliceCreator<ClinicalSlice> = (set, get) =>
   assessments: [],
   selectedPatientId: '',
   draft: createInitialDraft('', 'psoriasis'),
+  pendingScaleReset: null,
 
   hydrateFromDb: async () => {
     const { patients, assessments } = await loadInitialClinicalData();
@@ -908,6 +909,27 @@ export const createClinicalSlice: AppSliceCreator<ClinicalSlice> = (set, get) =>
   },
 
   resetScale: (scale) => {
+    if (!get().draft.evaluatedScales.includes(scale)) {
+      get().applyScaleReset(scale);
+      return;
+    }
+    set(
+      { pendingScaleReset: scale },
+      false,
+      'clinical/requestScaleReset'
+    );
+  },
+
+  confirmScaleReset: () => {
+    const scale = get().pendingScaleReset;
+    if (scale) get().applyScaleReset(scale);
+    set({ pendingScaleReset: null }, false, 'clinical/confirmScaleReset');
+  },
+
+  cancelScaleReset: () =>
+    set({ pendingScaleReset: null }, false, 'clinical/cancelScaleReset'),
+
+  applyScaleReset: (scale) => {
     set(
       (state) => {
         const nextEvaluated = state.draft.evaluatedScales.filter((s) => s !== scale);

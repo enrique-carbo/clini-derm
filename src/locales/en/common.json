@@ -38,7 +38,10 @@
     "resetTitle": "Reset all scales?",
     "resetBody": "Scale values in the current draft will be cleared. Visit date, lesion and notes are kept.",
     "confirmNew": "Discard and start",
-    "confirmReset": "Reset scales"
+    "confirmReset": "Reset scales",
+    "scaleTitle": "Reset this scale?",
+    "scaleBody": "The current values for {{scale}} will be cleared.",
+    "confirmResetScale": "Reset scale"
   },
   "nav": {
     "workspace": "Assessment",

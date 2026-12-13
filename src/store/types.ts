@@ -153,6 +153,10 @@ export interface ClinicalSlice {
   updateVasiRegion: (region: VasiRegionKey, patch: Partial<VasiRegionScore>) => void;
   updateVesArea: (area: VesAreaKey, grade: VesGradeValue) => void;
   resetScale: (scale: ScaleId) => void;
+  applyScaleReset: (scale: ScaleId) => void;
+  pendingScaleReset: ScaleId | null;
+  confirmScaleReset: () => void;
+  cancelScaleReset: () => void;
   resetAllScales: () => void;
   loadAssessmentIntoDraft: (assessmentId: string) => void;
   startNewAssessment: () => void;

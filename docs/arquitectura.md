@@ -64,7 +64,13 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 - Acciones destructivas:
   - "Nueva evaluación" confirma solo si hay cambios sin guardar.
   - "Reiniciar escalas" confirma si hay escalas evaluadas.
+  - Cada "Reiniciar escala" de una calculadora confirma si la escala tiene datos (`pendingScaleReset`).
   - Los registros ya guardados no se modifican.
+
+## Interfaz y accesibilidad
+
+- `components/ui/Modal`: atrapa el foco, respeta `autofocus`, cierra con Escape, bloquea el scroll y restaura el foco al cerrar.
+- Navegación con `aria-label` traducido y objetivos táctiles de 44 px en móvil.
 
 ## PWA
 
@@ -105,6 +111,3 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 
 - Cifrado en reposo (IndexedDB/localStorage) y bloqueo por inactividad.
 - Sin auditoría de acceso ni autenticación: la seguridad depende del dispositivo y del cifrado de disco.
-- Accesibilidad del `Modal`: falta focus trap, foco inicial/restaurado y bloqueo de scroll.
-- "Reiniciar escala" dentro de cada calculadora no pide confirmación.
-- Tests de store, backups e informes; ampliar la cobertura E2E a todas las patologías.
