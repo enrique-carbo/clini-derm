@@ -37,13 +37,13 @@ export function Ihs4Calculator() {
           </p>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex flex-wrap items-center justify-end gap-3 sm:gap-4">
           <div className="text-right">
             <div className="text-xs text-[var(--text-muted)]">
               {t('summary.score')}
             </div>
             <div className="flex items-baseline justify-end gap-2">
-              <span className="font-mono text-3xl font-bold text-[var(--text-primary)] tabular-nums">
+              <span className="font-mono text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tabular-nums">
                 {totalScore}
               </span>
               <span

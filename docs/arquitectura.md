@@ -71,6 +71,8 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 
 - `components/ui/Modal`: atrapa el foco, respeta `autofocus`, cierra con Escape, bloquea el scroll y restaura el foco al cerrar.
 - Navegación con `aria-label` traducido y objetivos táctiles de 44 px en móvil.
+- El banner de actualización de la PWA usa `z-40`, por debajo de los modales (`z-50`), para no tapar sus botones en pantallas pequeñas.
+- Las cabeceras de las calculadoras permiten envolver el bloque de puntuación y el botón de reinicio: evita desbordamiento horizontal en 390 px. Cubierto por `e2e/mobile.spec.ts` con emulación móvil real (`isMobile`).
 
 ## PWA
 

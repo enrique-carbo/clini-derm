@@ -19,7 +19,7 @@ export function UpdatePrompt() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 right-4 left-4 z-[60] rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4 text-[var(--text-primary)] sm:left-auto sm:w-[360px] lg:bottom-5 lg:right-5"
+      className="fixed bottom-20 right-4 left-4 z-40 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4 text-[var(--text-primary)] sm:left-auto sm:w-[360px] lg:bottom-5 lg:right-5"
     >
       <div className="flex items-start gap-3">
         {needRefresh ? (

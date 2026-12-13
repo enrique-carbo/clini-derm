@@ -42,7 +42,7 @@ export function AascCalculator() {
           </p>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex flex-wrap items-center justify-end gap-3 sm:gap-4">
           <div className="text-right">
             <div className="text-xs text-[var(--text-muted)]">
               {t('aasc.finalGradeLabel')}
