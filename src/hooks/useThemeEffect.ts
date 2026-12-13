@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { useAppStore, selectTheme } from '../store';
 
+const LIGHT_THEME_COLOR = '#d5dff2';
+const DARK_THEME_COLOR = '#122945';
+
 export function useThemeEffect(): void {
   const theme = useAppStore(selectTheme);
 
@@ -14,7 +17,14 @@ export function useThemeEffect(): void {
       root.classList.toggle('dark', resolvedDark);
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) {
-        themeMeta.setAttribute('content', resolvedDark ? '#090d14' : '#1d4ed8');
+        themeMeta.setAttribute(
+          'content',
+          resolvedDark ? DARK_THEME_COLOR : LIGHT_THEME_COLOR
+        );
+      }
+      const favicon = document.getElementById('app-favicon');
+      if (favicon instanceof HTMLLinkElement) {
+        favicon.href = resolvedDark ? '/logo2.svg' : '/logo1.svg';
       }
     };
 

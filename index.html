@@ -18,13 +18,13 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#1d4ed8" />
+    <meta name="theme-color" content="#d5dff2" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="CliniDerm" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/logo1.svg" id="app-favicon" />
     <script>
       (function () {
         try {
@@ -45,6 +45,14 @@
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');
+          }
+          var favicon = document.getElementById('app-favicon');
+          if (favicon) {
+            favicon.href = isDark ? '/logo2.svg' : '/logo1.svg';
+          }
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', isDark ? '#122945' : '#d5dff2');
           }
         } catch (e) {}
       })();

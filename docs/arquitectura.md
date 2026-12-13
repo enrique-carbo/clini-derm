@@ -85,6 +85,7 @@ Regla: un componente de `features/` puede importar de `components/ui`, `lib`, `s
 - Idiomas `es` (fallback) y `en`; paridad de claves obligatoria.
 - Las fuentes se autoalojan en `public/fonts/` y se declaran en `index.css`: cero peticiones a servicios externos.
 - CSP: en producción un plugin de Vite inyecta un `<meta>` con `script-src 'self'` y el hash del único script inline del tema; en desarrollo se aplica por cabecera con permisos relajados para HMR.
+- El favicon cambia entre `logo1.svg` (claro) y `logo2.svg` (oscuro) según el tema resuelto; los iconos PWA derivan del logo claro y el manifiesto usa `#122945` / `#d5dff2`.
 
 ## Informes y versiones
 

@@ -34,14 +34,14 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'prompt',
         injectRegister: null,
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        includeAssets: ['logo1.svg', 'logo2.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
           name: 'CliniDerm — Clinimetría Dermatológica',
           short_name: 'CliniDerm',
           description: 'Evaluación clinimétrica dermatológica offline-first (PASI, BSA, PGA, DLQI, NAPSI) con exportación PDF.',
-          theme_color: '#1d4ed8',
-          background_color: '#f8fafc',
+          theme_color: '#122945',
+          background_color: '#d5dff2',
           display: 'standalone',
           start_url: '/',
           scope: '/',
